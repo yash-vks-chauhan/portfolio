@@ -1,0 +1,1 @@
+var e=`glass:source`,t=`glass:resume`,n=`glass:command`,r=`glass:copy`;function i(e){window.dispatchEvent(new CustomEvent(r,{detail:e}))}function a(){return typeof window<`u`&&window.matchMedia(`(prefers-reduced-motion: reduce)`).matches}export{a,e as i,r as n,i as o,t as r,n as t};
