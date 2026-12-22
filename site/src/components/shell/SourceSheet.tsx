@@ -4,14 +4,17 @@
 // vaul (Radix Dialog underneath) traps focus and closes on Esc; focus goes back to the marker.
 import { Drawer } from 'vaul';
 import { ArrowUpRight, CircleCheck, X } from 'lucide-react';
+import { useRef } from 'react';
+import { site } from '../../content/site';
 import { sourceById } from '../../content/sources';
 import { formatChecked } from '../../lib/citations';
-import type { SourceRequest } from '../../lib/events';
+import { RESUME_EVENT, type SourceRequest } from '../../lib/events';
 
 const isPlaceholder = (s?: string) => !s || /\[[^\]]+\]/.test(s);
 
 export default function SourceSheet({ req, open, onOpenChange }: { req: SourceRequest | null; open: boolean; onOpenChange: (open: boolean) => void }) {
   const setOpen = onOpenChange;
+  const previewAfterClose = useRef(false);
   const source = req ? sourceById[req.id] : null;
   const checked = source && !isPlaceholder(source.checked) ? formatChecked(source.checked) : null;
   const label = req?.n ? `Source ${req.n}` : 'Source';
@@ -26,6 +29,10 @@ export default function SourceSheet({ req, open, onOpenChange }: { req: SourceRe
             if (req?.trigger?.isConnected) {
               e.preventDefault();
               req.trigger.focus({ preventScroll: true });
+            }
+            if (previewAfterClose.current) {
+              previewAfterClose.current = false;
+              window.dispatchEvent(new Event(RESUME_EVENT));
             }
           }}
         >
@@ -53,6 +60,12 @@ export default function SourceSheet({ req, open, onOpenChange }: { req: SourceRe
               {!isPlaceholder(source.url) && (
                 <a
                   href={source.url}
+                  onClick={(event) => {
+                    if (source.url !== site.links.resume || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+                    event.preventDefault();
+                    previewAfterClose.current = true;
+                    setOpen(false);
+                  }}
                   target="_blank"
                   rel="noreferrer"
                   className="pill mt-4 inline-flex h-10 items-center gap-1.5 rounded-full bg-accent px-4 text-[15px] font-semibold tracking-[-0.012em] text-on-accent"

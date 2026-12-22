@@ -6,6 +6,13 @@ Resume from the first unchecked box. Every milestone ends the same way: `npm run
 - **Branch:** built on `feat/glass-site` (made from `design/glass`), fast-forwarded into `design/glass`, then into `main` on 4 Oct 2026. The built site lives on `gh-pages`, which GitHub Pages serves.
 - **Fonts in screenshots:** the design screenshots were rendered on a Mac with SF Pro and SF Pro Rounded (the rounded "+" in "8,000+" gives it away). This container has no SF Pro, so it renders the intended fallback, Inter. Text runs come out about 3% wider at large sizes; layout, spacing and colour are compared as drawn. For pixel diffs, `npm run compare` also renders the prototypes here with Inter.
 
+## Portfolio update · 22 December 2026
+
+- Added full ForgeAI and Kalakraft case studies with image galleries, source links, workflow diagrams and links to the demo and repository. Both are featured on Home and Work, with matching search, filters, toolkit entries and portfolio answers.
+- The approved Final SDE file is served unchanged from `public/resume.pdf`, including the contact details. The viewer opens from the site’s résumé links, with zoom, accessible document links, an original PDF tab and a download. If the approved PDF changes, run `npm run resume:preview` with Poppler and qpdf installed, then verify the generated image, transcript and links before publishing.
+- Updated LinkedIn, CGPA and the combined Gridee download count from this résumé. The case template keeps unfinished editorial prompts out of the public pages. Use `npm run placeholders` for remaining source metadata.
+- Screenshot sources include Kalakraft’s live store, clock catalogue and product page. ForgeAI’s preview uses the public ship spares sample and the project’s library builder, sources and checks screenshots.
+
 ## Setup
 
 - [x] Read `design/README.md`, `design/IMPLEMENTATION.md`, `design/portfolio.design.md` and the repo `README.md`
@@ -29,8 +36,8 @@ Resume from the first unchecked box. Every milestone ends the same way: `npm run
 
 - [x] Home (`/`)
 - [x] Work index (`/work`)
-- [x] Case studies: GlassBox, Pulse, Gridee, EMS research (`/work/<slug>`)
-- [x] Short pages: Autoscaler, Kalakraft, CT denoising (`/work/<slug>`)
+- [x] Case studies: GlassBox, Pulse, Gridee, ForgeAI, Kalakraft, EMS research (`/work/<slug>`)
+- [x] Short pages: Autoscaler, CT denoising (`/work/<slug>`)
 - [x] Research (`/research`), About (`/about`), 404
 
 ## Features
@@ -58,7 +65,7 @@ Resume from the first unchecked box. Every milestone ends the same way: `npm run
 
 **Content and SEO**
 - [ ] No `[placeholder]` left; every number has a source with a checked date (`npm run placeholders` lists what's open: under "Blocked on Yash")
-- [ ] `/resume.pdf` returns 200 (the file is Yash's to add; `launch.spec.ts` checks it once it exists)
+- [x] The public résumé responds with a PDF and downloads byte for byte (`launch.spec.ts` and `resume.spec.ts`).
 - [x] JSON-LD `ProfilePage` + `Person` with `sameAs`; per-page titles and descriptions; Open Graph images (`launch.spec.ts`; images from `npm run og`)
 - [ ] robots.txt allows search and AI crawlers (turn off Cloudflare's default AI-crawler block) (robots.txt is done and tested; the Cloudflare switch comes with the deployment)
 - [ ] Search Console and Bing Webmaster Tools; Cloudflare Web Analytics or Umami (no cookies) (needs the domain)
@@ -100,7 +107,7 @@ Resume from the first unchecked box. Every milestone ends the same way: `npm run
 - **Lighthouse (mobile, simulated mid-range Android, this container):** performance 96–100, accessibility, best practices and SEO 100 on all eleven pages; CLS ≤ 0.008; total blocking time 0 ms. LCP 1.5–2.6 s, varying by about ±0.5 s from run to run (Home and `/work` sometimes above 2.0 s); INP needs real visitors.
 - **Temporary deployment (GitHub Pages):** until the domain exists, the site is live at `https://yash-vks-chauhan.github.io/portfolio/` (first published 4 Oct 2026), and `npm run deploy:pages` republishes it. It builds with `BASE_PATH=/portfolio` (every internal link goes through `withBase()`, so the site also works under a sub-path), `SITE_URL` and `NOINDEX=1` (a `noindex` tag on every page, so the temporary address and its placeholders stay out of search results), then commits the build to the `gh-pages` branch and pushes it. A normal `npm run build` is unchanged: the root of the domain, indexable.
 - **Hosting headers:** `public/_headers` gives Cloudflare a year's caching for hashed build files (so the cached Inter is reused) and a few security headers.
-- `Yash_Chauhan_Master_Resume.pdf` is never copied into `site/`. The site links `/resume.pdf`; that file is Yash's to add (a test fails if the master résumé ever lands in `public/`).
+- `Yash_Chauhan_Master_Resume.pdf` is never copied into `site/`. The site links to the approved Final SDE résumé. The master file is excluded by a test.
 
 ## Blocked on Yash
 
@@ -109,7 +116,7 @@ The final list, as of milestone 9 (all milestones done). Everything below needs 
 Notes from the starter's project files (moved here so they never ship in the site's JavaScript):
 - GlassBox: your role on the case study (solo build?); a real domain for the demo instead of sslip.io; the "Over" alternative in each decision.
 - Pulse: confirm the Xeno assignment terms allow public posting; make the README and ARCHITECTURE.md agree on the LLM provider chain.
-- Gridee: your role split with your co-founder; whether 8,000+ counts downloads or active users.
+- Gridee: your role split with your co-founder.
 - EMS research: confirm the venue and review status; ask the PI what you may show (aggregate results only; government data).
 - IEEE manuscript: no title, topic or PDF until the decision; after acceptance, change the line to the accepted wording in `design/starter/content/projects.ts`.
 - Autoscaler: add tests on the safety rails; say "SHAP-style attribution", not SHAP; the LSTM is planned, not built.
@@ -128,15 +135,11 @@ Résumé claims from the README's Experience section, left off until you confirm
 - Gridee: ZXing, Retrofit and OkHttp, email and Google sign-in, operator workflows for entry, exit and occupancy.
 
 Before launch (IMPLEMENTATION.md §7):
-- `/resume.pdf`: add `public/resume.pdf`, a version without your phone number and without the double-blind paper's title (the master résumé shows both, so it stays out of the site).
-- Placeholders: `npm run placeholders` lists them: 21 on the pages (59 in all) and 25 source fields, mostly the `[date checked]` of each source. Besides the case-study ones above: your LinkedIn handle (`[handle]` in `src/content/site.ts`), the Gridee downloads screenshot and its date, and the GlassBox CI run link.
+- Source metadata still needs dates for earlier entries. The site hides missing dates.
 - Domain: `SITE_URL` defaults to `https://yashchauhan.dev`, which isn't registered (availability not checked). Canonical links, the sitemap, robots.txt and Open Graph URLs come from it; set `SITE_URL` when building for the real domain.
 - For now the site is live on GitHub Pages at https://yash-vks-chauhan.github.io/portfolio/ (published from the `gh-pages` branch; `npm run deploy:pages` republishes). Its pages carry `noindex` until the real domain, so search engines leave the temporary address alone.
 - Cloudflare deployment for the real domain (`site/wrangler.jsonc` is ready for Workers static assets: build with `SITE_URL`, then `npx wrangler deploy` from `site/`): turn off the default AI-crawler block, so robots.txt's welcome to GPTBot, ClaudeBot and the rest applies; switch on Web Analytics (cookieless); after the domain is live, add it to Google Search Console and Bing Webmaster Tools (and IndexNow).
 - Performance on a real phone: once deployed, run PageSpeed Insights on Home and `/work` (the LCP target is 2.0 s; here it measures 1.5–2.6 s in simulation), and watch field data for LCP and INP.
-
-Promises the site makes that need setting up:
-- The work index's status legend says "Live" means "Running now, with an uptime monitor": add monitors for the GlassBox, Pulse and Kalakraft demos (and the Gridee site).
 
 Toolkit usages to confirm (from `src/content/toolkit.ts`, `verify`):
 - Python in the IEEE manuscript (the README names XGBoost and SHAP but not the language).

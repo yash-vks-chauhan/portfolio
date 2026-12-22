@@ -1,6 +1,6 @@
-// The work-index filter: a React Bits RubberSegment (All 8 · AI systems 3 · Full-stack 3 · Research 2 · Mobile 1 ·
-// Experiments 1). It sets data-filter on the list's container and CSS hides what doesn't match, so the page is
-// complete without JavaScript. The choice is kept in the URL (?filter=mobile) and announced to screen readers.
+// The work-index filter uses React Bits RubberSegment. It sets data-filter on the list’s container
+// and CSS hides what doesn’t match, so the full list works without JavaScript.
+// The choice is kept in the URL (?filter=mobile) and announced to screen readers.
 import { useEffect, useState } from 'react';
 import RubberSegment from '../bits/RubberSegment';
 

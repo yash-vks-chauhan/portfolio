@@ -1,4 +1,4 @@
-// Milestone 7: the work index. The filter counts read 8 · 3 · 3 · 2 · 1 · 1 and filter the list (and the featured
+// Milestone 7: the work index. The filter counts read 9 · 4 · 4 · 2 · 1 · 1 and filter the list (and the featured
 // cards), by pointer or keyboard; the choice lives in the URL; every row leads to its page.
 import { test, expect, type Page } from '@playwright/test';
 
@@ -9,9 +9,9 @@ const rows = (page: Page) => page.locator('.work-list > li:visible');
 test('the filter counts match the projects', async ({ page }) => {
   await page.goto('/work');
   await hydrated(page);
-  await expect(filter(page).getByRole('radio')).toHaveText(['All 8', 'AI systems 3', 'Full-stack 3', 'Research 2', 'Mobile 1', 'Experiments 1']);
-  await expect(filter(page).getByRole('radio', { name: 'All 8' })).toHaveAttribute('aria-checked', 'true');
-  await expect(rows(page)).toHaveCount(8);
+  await expect(filter(page).getByRole('radio')).toHaveText(['All 9', 'AI systems 4', 'Full-stack 4', 'Research 2', 'Mobile 1', 'Experiments 1']);
+  await expect(filter(page).getByRole('radio', { name: 'All 9' })).toHaveAttribute('aria-checked', 'true');
+  await expect(rows(page)).toHaveCount(9);
 });
 
 test('choosing a category filters the list and the featured cards, and keeps it in the URL', async ({ page }) => {
@@ -25,22 +25,27 @@ test('choosing a category filters the list and the featured cards, and keeps it 
   await expect(page).toHaveURL(/\/work\?filter=mobile$/);
   await expect(page.locator('#work-list').getByText('Showing 1 project: Mobile')).toBeAttached();
 
-  await filter(page).getByRole('radio', { name: 'AI systems 3' }).click();
-  await expect(rows(page)).toHaveCount(3);
-  await expect(page.locator('.work-feature:visible')).toHaveCount(2);
+  await filter(page).getByRole('radio', { name: 'AI systems 4' }).click();
+  await expect(rows(page)).toHaveCount(4);
+  const featured = page.locator('.work-feature:visible .work-feature-name');
+  await expect(featured).toHaveText(['GlassBox', 'Pulse', 'ForgeAI']);
 
-  await filter(page).getByRole('radio', { name: 'All 8' }).click();
-  await expect(rows(page)).toHaveCount(8);
+  await filter(page).getByRole('radio', { name: 'Full-stack 4' }).click();
+  await expect(rows(page)).toHaveCount(4);
+  await expect(featured).toHaveText(['GlassBox', 'Pulse', 'ForgeAI', 'Kalakraft']);
+
+  await filter(page).getByRole('radio', { name: 'All 9' }).click();
+  await expect(rows(page)).toHaveCount(9);
   await expect(page).toHaveURL(/\/work$/);
 });
 
 test('the filter works from the keyboard', async ({ page }) => {
   await page.goto('/work');
   await hydrated(page);
-  await filter(page).getByRole('radio', { name: 'All 8' }).focus();
+  await filter(page).getByRole('radio', { name: 'All 9' }).focus();
   await page.keyboard.press('ArrowRight');
-  await expect(filter(page).getByRole('radio', { name: 'AI systems 3' })).toHaveAttribute('aria-checked', 'true');
-  await expect(filter(page).getByRole('radio', { name: 'AI systems 3' })).toBeFocused();
+  await expect(filter(page).getByRole('radio', { name: 'AI systems 4' })).toHaveAttribute('aria-checked', 'true');
+  await expect(filter(page).getByRole('radio', { name: 'AI systems 4' })).toBeFocused();
   await page.keyboard.press('End');
   await expect(filter(page).getByRole('radio', { name: 'Experiments 1' })).toHaveAttribute('aria-checked', 'true');
   await expect(rows(page)).toHaveCount(1);
@@ -63,10 +68,11 @@ test('every row leads to its page, and phones never scroll sideways', async ({ p
     '/work/glassbox',
     '/work/pulse',
     '/work/gridee',
+    '/work/forgeai',
+    '/work/kalakraft',
     '/work/ems-research',
     '/research#ieee-manuscript',
     '/work/autoscaler',
-    '/work/kalakraft',
     '/work/ct-denoising',
   ]);
   if (info.project.name === 'phone') {

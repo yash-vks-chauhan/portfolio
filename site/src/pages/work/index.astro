@@ -1,5 +1,5 @@
 ---
-// The work index (design/prototype GlassWork.html, screenshots/work-index.jpg): the filter, two featured cards, every
+// The work index (design/prototype GlassWork.html, screenshots/work-index.jpg): the filter, featured cards, every
 // project ranked "by how much they prove" with its guarantee and an honest status, then what the statuses mean.
 import { Picture } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
@@ -7,6 +7,7 @@ import Footer from '../../components/shell/Footer.astro';
 import WorkFilter, { type FilterItem } from '../../components/work/WorkFilter';
 import { StatusChip } from '../../components/ui/StatusChip';
 import { glyph } from '../../components/ui/glyphs';
+import { projectPreviews } from '../../lib/projectPreviews';
 import { images } from '../../lib/images';
 import { categoryLabels, projectMeta, projects, projectBySlug } from '../../content/projects';
 import type { Status } from '../../content/types';
@@ -19,11 +20,12 @@ const filters: FilterItem[] = [
 const featured = [
   { project: projectBySlug.glassbox, kicker: 'Flagship · AI systems', image: images['glassbox-ask'], alt: 'GlassBox answering with numbered citations', tone: 'glassbox' },
   { project: projectBySlug.pulse, kicker: 'Flagship · AI systems', image: images['pulse-insights'], alt: 'Pulse campaign insights on demo data', tone: 'pulse' },
+  ...projectPreviews,
 ];
 
 const legend: { status: Status; text: string }[] = [
-  { status: 'live', text: 'Running now, with an uptime monitor.' },
-  { status: 'demo-may-sleep', text: 'Free-tier hosting; the first load can take about 45 s. A video is on the page.' },
+  { status: 'live', text: 'The project is available to use online.' },
+  { status: 'demo-may-sleep', text: 'The first visit after a quiet period can take a minute while the server starts.' },
   { status: 'in-progress', text: 'Works end to end; parts are still being built. Stubs are labelled.' },
   { status: 'manuscript', text: 'Written up, not yet published. Never listed as a publication.' },
   { status: 'on-hold', text: 'Kept for history; numbers withheld until re-verified.' },
@@ -32,7 +34,7 @@ const legend: { status: Status; text: string }[] = [
 
 <Base
   title="Work · Yash Chauhan"
-  description="Everything Yash Chauhan has built: GlassBox, Pulse, Gridee, the IIT Madras EMS research and more, each with the one thing it guarantees and an honest status."
+  description="Explore GlassBox, Pulse, Gridee, ForgeAI, Kalakraft and my research at IIT Madras through case studies, demos and code."
   section="work"
   ogImage="/og/work.png"
 >

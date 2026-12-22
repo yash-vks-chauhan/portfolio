@@ -1,0 +1,281 @@
+---
+import { ArrowUpRight, Download, FileText, Link2, Minus, Plus, X } from 'lucide-react';
+import { site } from '../../content/site';
+import { withBase } from '../../lib/url';
+---
+
+<dialog id="resume-viewer" aria-labelledby="resume-title" data-pdf={site.links.resume}>
+  <div class="viewer-head">
+    <span class="document-icon"><FileText size={23} strokeWidth={1.8} aria-hidden="true" /></span>
+    <div class="document-title">
+      <h2 id="resume-title">Résumé</h2>
+      <p>{site.name}</p>
+    </div>
+    <a class="pill download" href={site.links.resume} download="Yash_Chauhan_Final_SDE_Resume.pdf">
+      <Download size={17} strokeWidth={2} aria-hidden="true" />Download PDF
+    </a>
+    <button class="round close" aria-label="Close résumé" autofocus><X size={20} aria-hidden="true" /></button>
+  </div>
+  <div class="paper-scroll" tabindex="0" role="region" aria-label="Résumé preview">
+    <div class="paper">
+      <img data-src={withBase('/resume-preview.webp')} width="2263" height="3200" alt="Yash Chauhan’s software engineering résumé" />
+      <p class="sr-only" id="resume-text"></p>
+    </div>
+    <p class="unavailable" hidden>Preview unavailable. Open or download the PDF to read the résumé.</p>
+  </div>
+  <nav id="resume-links" aria-label="Résumé links" hidden></nav>
+  <div class="viewer-foot">
+    <div class="zoom" role="group" aria-label="Zoom">
+      <button class="round minus" aria-label="Zoom out"><Minus size={17} aria-hidden="true" /></button>
+      <button class="scale num" aria-label="Fit to width" title="Fit to width"><span aria-live="polite">100%</span></button>
+      <button class="round plus" aria-label="Zoom in"><Plus size={17} aria-hidden="true" /></button>
+    </div>
+    <button class="show-links" aria-expanded="false" aria-controls="resume-links" hidden>
+      <Link2 size={17} aria-hidden="true" /><span>Links</span>
+    </button>
+    <a class="open" href={site.links.resume} target="_blank" rel="noopener" aria-label="Open PDF in a new tab">
+      Open PDF<ArrowUpRight size={16} aria-hidden="true" />
+    </a>
+  </div>
+</dialog>
+
+<script>
+  import { RESUME_EVENT } from '../../lib/events';
+
+  const viewer = document.querySelector<HTMLDialogElement>('#resume-viewer')!;
+  const pane = viewer.querySelector<HTMLElement>('.paper-scroll')!;
+  const paper = viewer.querySelector<HTMLElement>('.paper')!;
+  const preview = viewer.querySelector('img')!;
+  const minus = viewer.querySelector<HTMLButtonElement>('.minus')!;
+  const plus = viewer.querySelector<HTMLButtonElement>('.plus')!;
+  const scale = viewer.querySelector<HTMLButtonElement>('.scale')!;
+  const toggle = viewer.querySelector<HTMLButtonElement>('.show-links')!;
+  const links = viewer.querySelector<HTMLElement>('#resume-links')!;
+  let zoom = 100;
+
+  // Load the print image, accessible text and document links only on the first open.
+  async function loadPreview() {
+    preview.src = preview.dataset.src!;
+    const { default: metadata } = await import('../../content/resume-preview.json');
+    viewer.querySelector('#resume-text')!.textContent = metadata.text;
+    for (const { href, label, left, top, width, height } of metadata.links) {
+      const link = document.createElement('a');
+      link.href = href;
+      link.ariaLabel = label || href;
+      link.title = href;
+      if (href.startsWith('https:')) {
+        link.target = '_blank';
+        link.rel = 'noreferrer';
+      }
+      const row = link.cloneNode() as HTMLAnchorElement;
+      row.textContent = label || href;
+      links.append(row);
+      Object.assign(link.style, { left: left + '%', top: top + '%', width: width + '%', height: height + '%' });
+      paper.append(link);
+    }
+    toggle.hidden = false;
+  }
+
+  function showLinks(open: boolean) {
+    links.hidden = !open;
+    pane.hidden = open;
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.querySelector('span')!.textContent = open ? 'Back to résumé' : 'Links';
+    if (open) links.scrollTop = 0;
+  }
+  toggle.addEventListener('click', () => showLinks(links.hasAttribute('hidden')));
+  preview.addEventListener('error', () => {
+    paper.hidden = true;
+    viewer.querySelector<HTMLElement>('.unavailable')!.hidden = false;
+    viewer.querySelector<HTMLElement>('.zoom')!.hidden = true;
+  });
+
+  function setZoom(value: number) {
+    const ratio = value / zoom;
+    const { scrollTop, scrollLeft, clientWidth, clientHeight } = pane;
+    zoom = value;
+    paper.style.width = zoom + '%';
+    scale.querySelector('span')!.textContent = zoom + '%';
+    minus.disabled = zoom === 100;
+    plus.disabled = zoom === 300;
+    // Preserve the reading position when enlarging or shrinking the page.
+    pane.scrollTop = (scrollTop + clientHeight / 2) * ratio - clientHeight / 2;
+    pane.scrollLeft = (scrollLeft + clientWidth / 2) * ratio - clientWidth / 2;
+  }
+  minus.addEventListener('click', () => setZoom(zoom - 25));
+  plus.addEventListener('click', () => setZoom(zoom + 25));
+  scale.addEventListener('click', () => setZoom(100));
+  viewer.querySelector('.close')!.addEventListener('click', () => viewer.close());
+  viewer.addEventListener('click', (event) => {
+    if (event.target === viewer) viewer.close();
+  });
+
+  function openViewer() {
+    if (viewer.open) return;
+    showLinks(false);
+    viewer.showModal();
+    setZoom(100);
+    pane.scrollTo(0, 0);
+    if (!preview.hasAttribute('src')) void loadPreview().catch(() => { /* Document links are optional when the metadata fails to load. */ });
+  }
+
+  // All entry points are ordinary PDF links without JS. Preserve downloads and modified clicks.
+  if (typeof viewer.showModal === 'function') {
+    const selector = `a[href="${viewer.dataset.pdf}"]:not([download])`;
+    for (const link of document.querySelectorAll(selector)) {
+      if (!viewer.contains(link)) link.setAttribute('aria-haspopup', 'dialog');
+    }
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      const trigger = event.target instanceof Element && event.target.closest<HTMLAnchorElement>(selector);
+      if (!trigger || trigger.closest('dialog, [role="dialog"]')) return;
+      event.preventDefault();
+      trigger.focus({ preventScroll: true });
+      openViewer();
+    });
+    window.addEventListener(RESUME_EVENT, openViewer);
+  }
+</script>
+
+<style>
+  :global(html:has(#resume-viewer[open])) { overflow: hidden; }
+  dialog {
+    width: min(880px, 100vw - 32px);
+    max-width: none;
+    height: min(92dvh, 1340px, calc(141.4vw + 70px));
+    max-height: none;
+    margin: auto;
+    padding: 0;
+    overflow: hidden;
+    border-radius: 28px;
+    color: var(--label);
+    background: var(--card);
+    box-shadow: 0 32px 100px #080c203d, 0 0 0 1px var(--glass-border);
+  }
+  dialog[open] {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr) auto;
+    animation: drop-in 260ms var(--ease-out);
+  }
+  dialog::backdrop {
+    background: rgb(10 13 26 / 42%);
+    backdrop-filter: blur(10px) saturate(125%);
+    animation: fade-in 200ms ease-out;
+  }
+  @keyframes drop-in {
+    from { opacity: 0; transform: translateY(-24px) scale(0.98); }
+  }
+  @keyframes fade-in { from { opacity: 0; } }
+  .viewer-head, .viewer-foot, .zoom, .open, .download, .round, .document-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .viewer-head { gap: 12px; padding: 15px 20px; }
+  .document-icon {
+    width: 44px;
+    height: 44px;
+    color: white;
+    background: linear-gradient(155deg, #ff8a80, #e5372b);
+    border-radius: 12px;
+    box-shadow: 0 5px 12px #e5372b24;
+  }
+  .document-title { margin-right: auto; line-height: 1.3; }
+  .document-title h2 { font-size: 18px; font-weight: 600; }
+  .document-title p { font-size: 14px; color: var(--label2); }
+  .download, .open { gap: 6px; font-size: 14px; font-weight: 600; letter-spacing: -0.015em; }
+  .download { background: var(--blue); color: var(--on-accent); padding: 0 18px; height: 42px; border-radius: 24px; }
+  .round, .scale { height: 42px; cursor: pointer; border-radius: 22px; }
+  .round { width: 42px; }
+  .close, button:hover:enabled { background: var(--fill2); }
+  .close:hover { color: var(--blue); }
+  button:disabled { opacity: 0.38; cursor: default; }
+  .paper-scroll, #resume-links {
+    background: color-mix(in srgb, var(--label) 6%, var(--bg));
+    border-block: 1px solid var(--sep);
+    overflow: auto;
+    overscroll-behavior: contain;
+    padding: 18px;
+    outline-offset: -3px;
+  }
+  .paper {
+    position: relative;
+    container-type: inline-size;
+    margin: 0 auto;
+    background: white;
+    box-shadow: 0 3px 14px #0001, 0 0 0 1px #0001;
+  }
+  .paper img { display: block; width: 100%; height: auto; }
+  .paper :global(a) { position: absolute; border-radius: 2px; }
+  .paper :global(a:is(:hover, :focus-visible)) { background: var(--blue-wash); }
+  /* At phone scale adjacent inline links overlap a fingertip. The list remains available at every zoom. */
+  @container (width < 750px) {
+    .paper :global(a) { display: none; }
+  }
+  #resume-links:not([hidden]) {
+    display: grid;
+    gap: 1px;
+    align-content: start;
+  }
+  #resume-links :global(a) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    min-height: 50px;
+    padding: 10px 16px;
+    background: var(--card);
+    font-size: 15px;
+    overflow-wrap: anywhere;
+  }
+  #resume-links :global(a:first-child) { border-radius: 16px 16px 0 0; }
+  #resume-links :global(a:last-child) { border-radius: 0 0 16px 16px; }
+  #resume-links :global(a::after) { content: '↗'; color: var(--label2); }
+  #resume-links :global(a:hover) { background: var(--fill); }
+  #resume-links:not([hidden]) + .viewer-foot .zoom { display: none; }
+  .show-links:not([hidden]) {
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    gap: 5px;
+    height: 42px;
+    margin: 0 20px 0 auto;
+    padding-inline: 8px;
+    border-radius: 24px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+  .show-links[aria-expanded='true'] { margin-left: 0; background: var(--fill2); padding-inline: 14px; }
+  .unavailable { margin: 32px auto; max-width: 28ch; text-align: center; }
+  .viewer-foot { padding: 7px 20px; justify-content: space-between; }
+  .zoom { margin: 0 auto 0 -8px; }
+  .zoom[hidden] { display: none; }
+  .scale { width: 62px; font-size: 14px; font-weight: 600; }
+  .open { height: 42px; }
+  .open:hover { color: var(--blue); }
+  @media (width < 40rem) {
+    dialog { width: calc(100vw - 20px); height: min(94dvh, calc(141.4vw + 87px)); border-radius: 22px; }
+    .viewer-head { padding: 12px; gap: 8px; }
+    .document-icon { display: none; }
+    .document-title { margin-left: 4px; }
+    .document-title h2 { font-size: 16px; }
+    .document-title p { font-size: 12px; }
+    .download { font-size: 13px; padding: 0 12px; }
+    .paper-scroll { padding: 8px; }
+    .viewer-foot { padding: 5px 14px; }
+    .show-links:not([hidden]) { margin-right: 8px; }
+    #resume-links { padding: 10px; }
+  }
+  @media (width < 360px) {
+    .document-title p, .show-links :global(svg) { display: none; }
+    .scale { width: 46px; }
+    .zoom .round { width: 36px; }
+    .viewer-foot { padding-inline: 10px; }
+    .show-links:not([hidden]) { margin-right: 0; }
+  }
+  @media (height < 480px) {
+    dialog { height: calc(100dvh - 16px); }
+    .viewer-head, .viewer-foot { padding-block: 3px; }
+    .document-title p { display: none; }
+  }
+</style>

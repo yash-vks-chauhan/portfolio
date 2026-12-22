@@ -1,6 +1,5 @@
-// Publishing guards. The master résumé shows a phone number and the double-blind paper's title, so it must never be
-// published; the site links /resume.pdf, and that file is Yash's to add (a redacted version). The IEEE manuscript's
-// venue must not appear either, in a page or in a script bundle.
+// /resume.pdf is the approved Final SDE résumé. Keep the master résumé and the double-blind
+// paper's title and venue out of the published site.
 import { test } from 'vitest';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -51,4 +50,10 @@ test('notes to confirm (toolkit `verify`) stay out of the built site', () => {
     const text = fs.readFileSync(f, 'utf8');
     for (const note of notes) assert.ok(!text.includes(note), `${path.relative(site, f)} contains a toolkit note to confirm`);
   }
+});
+
+test('the preview was generated from the approved public PDF', () => {
+  const preview = JSON.parse(fs.readFileSync(path.join(site, 'src/content/resume-preview.json'), 'utf8'));
+  assert.equal(sha(path.join(site, 'public/resume.pdf')), preview.sha256, 'Regenerate with npm run resume:preview');
+  assert.ok(fs.statSync(path.join(site, 'public/resume-preview.webp')).size > 0);
 });

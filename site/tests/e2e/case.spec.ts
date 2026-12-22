@@ -6,9 +6,10 @@ const PAGES = [
   ['/work/glassbox', 'GlassBox'],
   ['/work/pulse', 'Pulse'],
   ['/work/gridee', 'Gridee'],
+  ['/work/forgeai', 'ForgeAI'],
+  ['/work/kalakraft', 'Kalakraft'],
   ['/work/ems-research', 'EMS operational drift'],
   ['/work/autoscaler', 'Autoscaler'],
-  ['/work/kalakraft', 'Kalakraft'],
   ['/work/ct-denoising', 'CT denoising U-Net'],
 ] as const;
 
@@ -33,6 +34,20 @@ for (const [path, name] of PAGES) {
       expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
     }
     expect(errors).toEqual([]);
+  });
+}
+
+for (const [slug, slides, demo, repo] of [
+  ['forgeai', 4, 'https://forgeai-si16.onrender.com/', 'ForgeAI'],
+  ['kalakraft', 3, 'https://kalakraftdev.vercel.app/products?category=clocks', 'Kalakraftdev'],
+] as const) {
+  test(`${slug}: the featured card opens the full preview with demo and code links`, async ({ page }) => {
+    await page.goto('/work');
+    await page.locator(`.work-feature[href="/work/${slug}"]`).click();
+    await expect(page).toHaveURL(`/work/${slug}`);
+    await expect(page.locator('.preview-slide img')).toHaveCount(slides);
+    await expect(page.locator('.case-actions .case-action-primary')).toHaveAttribute('href', demo);
+    await expect(page.locator('.case-actions').getByRole('link', { name: 'Code' })).toHaveAttribute('href', `https://github.com/yash-vks-chauhan/${repo}`);
   });
 }
 
@@ -113,7 +128,7 @@ test('the Reproduce block copies its command', async ({ page, context }, info) =
   await hydrated(page, 'Shell');
   await page.getByRole('button', { name: 'Copy the command' }).click();
   await expect(page.getByRole('status').filter({ hasText: 'Command copied' })).toBeVisible();
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('make eval');
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('cd backend && PYTHONPATH=. ../.venv/bin/python -m scripts.run_model_eval --routes local:glassbox-evidence-engine --gate full --determinism-runs 2 --no-persist');
 });
 
 test('a placeholder link is not clickable until it is filled in', async ({ page }, info) => {

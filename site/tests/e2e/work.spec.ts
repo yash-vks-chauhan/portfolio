@@ -1,5 +1,5 @@
 // Milestone 4: Selected work. Cards lead to their case studies, the Research folder is a real toggle, the GlassBox
-// screenshot tilts only with motion and a fine pointer, and on phones the More-work rows swipe for Code and Demo.
+// screenshot tilts only with motion and a fine pointer, and on phones the More-work rows swipe for Code.
 import { test, expect, type Page } from '@playwright/test';
 
 const hydrated = (page: Page, name: string) =>
@@ -11,15 +11,16 @@ test('each card leads to its case study', async ({ page }, info) => {
   await page.goto('/#work');
   await expect(work(page).getByRole('heading', { level: 2, name: 'Built, shipped, measured.' })).toBeVisible();
   await expect(work(page).getByRole('link', { name: 'View case study' })).toHaveAttribute('href', '/work/glassbox');
-  await expect(work(page).getByRole('link', { name: 'Pulse', exact: true })).toHaveAttribute('href', '/work/pulse');
-  await expect(work(page).getByRole('link', { name: 'Gridee', exact: true })).toHaveAttribute('href', '/work/gridee');
+  for (const name of ['Pulse', 'Gridee', 'ForgeAI', 'Kalakraft']) {
+    const heading = work(page).getByRole('heading', { level: 3, name, exact: true });
+    await expect(heading.getByRole('link')).toHaveAttribute('href', `/work/${name.toLowerCase()}`);
+  }
   if (info.project.name === 'desktop') {
-    await expect(work(page).getByRole('link', { name: 'All work (08)' })).toHaveAttribute('href', '/work');
+    await expect(work(page).getByRole('link', { name: 'All work (09)' })).toHaveAttribute('href', '/work');
     await expect(work(page).getByRole('link', { name: 'Drift and equity in emergency medical services.' })).toHaveAttribute('href', '/research');
     await expect(work(page).getByRole('link', { name: /^Live demo/ })).toHaveAttribute('target', '_blank');
     for (const [name, href] of [
       ['Autoscaler', '/work/autoscaler'],
-      ['Kalakraft', '/work/kalakraft'],
       ['CT denoising U-Net', '/work/ct-denoising'],
     ]) {
       await expect(work(page).locator('.more-list a.more-row', { hasText: name })).toHaveAttribute('href', href);
@@ -79,19 +80,18 @@ test('under reduced motion the GlassBox screenshot stays put', async ({ page }, 
   expect(await tiltAfterHover(page)).toBe('none');
 });
 
-test('phones: More-work rows swipe for Code and Demo, and a tap opens the project', async ({ page }, info) => {
+test('phones: More-work rows swipe for Code, and a tap opens the project', async ({ page }, info) => {
   test.skip(info.project.name !== 'phone', 'swipe rows are the phone layout');
   await page.goto('/#work');
-  const row = page.getByRole('group', { name: 'Kalakraft' });
+  const row = page.getByRole('group', { name: 'CT denoising U-Net' });
   await row.scrollIntoViewIfNeeded();
   await hydrated(page, 'MoreWorkSwipe');
 
   // Keyboard users reveal the actions with the row's toggle.
-  const toggle = row.getByRole('button', { name: '2 actions' });
+  const toggle = row.getByRole('button', { name: '1 action' });
   await toggle.focus();
   await page.keyboard.press('ArrowLeft');
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await expect(row.getByRole('button', { name: 'Demo' })).toBeVisible();
   await expect(row.getByRole('button', { name: 'Code' })).toBeVisible();
   await page.keyboard.press('Escape');
   await expect(toggle).toHaveAttribute('aria-expanded', 'false');
@@ -101,10 +101,10 @@ test('phones: More-work rows swipe for Code and Demo, and a tap opens the projec
   const y = box.y + box.height / 2;
   await page.mouse.move(box.x + box.width - 30, y);
   await page.mouse.down();
-  await page.mouse.move(box.x + box.width - 230, y, { steps: 12 });
+  await page.mouse.move(box.x + box.width - 130, y, { steps: 12 });
   await page.mouse.up();
   await expect(toggle).toHaveAttribute('aria-expanded', 'true');
-  await expect(row.getByRole('button', { name: 'Demo' })).toBeVisible();
+  await expect(row.getByRole('button', { name: 'Code' })).toBeVisible();
 
   // A tap on a closed row opens its project page.
   const autoscaler = page.getByRole('group', { name: 'Autoscaler' });

@@ -28,6 +28,7 @@ export default function Shell() {
 
   useEffect(() => {
     const showCommand = () => {
+      if (document.querySelector('#resume-viewer[open]')) return;
       setCommandUsed(true);
       setToastsUsed(true); // its "Copy email" action ends in a toast
       setCommandOpen(true);

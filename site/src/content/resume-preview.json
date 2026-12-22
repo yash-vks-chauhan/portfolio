@@ -1,0 +1,142 @@
+{
+  "sha256": "389ace64e0cc9b63e724d1b08f568c0ed7f59e30552055fa6d053351ce631dc8",
+  "text": "Yash Chauhan\nChennai, India | yash.vks.chauhan@gmail.com | +91 8208952985 | linkedin.com/in/yashvschauhan | github.com/yash-vks-chauhan | Portfolio\n\nEDUCATION\nSRM Institute of Science and Technology, Kattankulathur, Chennai Aug 2023 - Expected 2027\nB.Tech, Computer Science and Engineering (Artificial Intelligence and Machine Learning) | CGPA: 8.8/10\nCoursework: Data Structures and Algorithms, OOP, Operating Systems, Computer Networks, Machine Learning\n\nWORK EXPERIENCE\nFounding Engineer, Gridee | Google Play | App Store Jan 2026 - Present\nTechnologies: Java, Spring Boot, Kotlin, TypeScript, REST APIs, JWT, MongoDB, Git Chennai\n• Built and shipped a smart-parking platform for Android and iOS contributing to 11,000+ combined downloads.\n• Owned feature development from design to implementation and release.\n• Developed JWT-secured Java/Spring Boot REST APIs backed by MongoDB for bookings, payments, and wallet refunds.\n• Developed an Android checkout workflow to support parking operators at Anuv Jain’s Route 143 concert,\n where Gridee processed 411 paid parking bookings for two- and four-wheelers.\nResearch Intern, IIT Madras Mar 2025 - Mar 2026\nTechnologies: Python, Pandas, NumPy, SQL, scikit-learn, XGBoost, Docker Chennai\n• Validated 3.59 million ambulance dispatch records in Python using 100+ automated data-quality checks.\n• Engineered time-of-day, location, and trip-distance features in scikit-learn to predict ambulance service durations.\n• Trained and evaluated XGBoost models for five ambulance service stages, achieving a response-time mean absolute error of\n 2.59 minutes on held-out calls without flagged anomalies.\n• Analyzed dispatch data for Tamil Nadu’s 108 ambulance study. The study flagged response-time anomalies in 12% of 27,614\n infant calls versus 4.9%-6.4% in other age groups.\nSummer Intern, Electrical & Instrumentation, Hindalco Industries Jun 2025 - Jul 2025\nTechnologies: Python, ARIMA, AspenTech Mtell Mumbai\n• Modeled time-series sensor data from the Utkal Alumina refinery with ARIMA to flag early signs of equipment faults.\n• Calibrated alert thresholds in AspenTech Mtell and integrated real-time alerts into the maintenance team’s workflow,\n contributing to reported reductions of 20% in unplanned equipment downtime and 15% in maintenance costs.\nPROJECTS\nAutoScaler - Distributed Observability & Recovery Platform | GitHub Mar 2026 - Present\nTechnologies: Python, FastAPI, Docker, Kubernetes/Kind, Prometheus, TimescaleDB, Redis\n• Developed a Kubernetes controller that uses Prometheus metrics to detect unhealthy pods and service-wide issues,\n triggering automated recovery actions including traffic rerouting, replica scaling, and release rollbacks.\n• Added fault injection for six failure types at three severity levels. Tested operator approvals, cooldowns, and automatic\n pauses after repeated failures.\nPulse - AI-Native Campaign Platform | GitHub | Live Jun 2026\nTechnologies: TypeScript, Node.js, NestJS, Next.js, PostgreSQL, Prisma, BullMQ, Redis, Zod\n• Developed an audience targeting workflow that converts natural-language requests into validated JSON rules and compiles\n them into Prisma filters, enabling audience previews on a seeded dataset of 5,000 customers and 25,000+ orders.\n• Implemented asynchronous campaign processing with BullMQ workers and batched delivery simulation;\n engineered idempotent receipt handling to deduplicate delivery updates\n and prevent out-of-order events from regressing message states.\nGlassBox - Auditable AI Decision Support for Asset Managers | GitHub | Live Feb 2026 - May 2026\nTechnologies: Python, FastAPI, PostgreSQL, SQLAlchemy, Alembic, Next.js, Docker, pytest, Playwright\n• Created an AI decision-support platform for asset managers with cited evidence, claim checks, refusal handling, and\n decision trails to make recommendations traceable.\n• Wrote FastAPI services and migrations. In CI, 254 database-backed tests and 11 Playwright end-to-end tests passed.\n• Deployed containerized services on AWS EC2 Graviton,\n implementing automated smoke tested CI/CD deployments and daily EBS snapshots.\nTECHNICAL SKILLS\nLanguages: Java, Python, TypeScript, JavaScript, SQL, C++.\nFrameworks & Backend: Spring Boot, FastAPI, Node.js, NestJS, React, Next.js, REST APIs, JWT, Prisma, BullMQ.\nDatabases & ML: PostgreSQL, MongoDB, Redis, TimescaleDB, Pandas, NumPy, scikit-learn, XGBoost.\nInfrastructure & Testing: Docker, Kubernetes, AWS, Prometheus, Git, CI/CD, pytest, Playwright.\n\nRESEARCH\nFirst author: Digital access, sustainability indicators and formal e-waste processing in Indian states - IOCE 2027, abstract accepted.\nCo-author: EMS operational drift and structural inequity - IIT Madras research manuscript; abstract submitted.\n\nCERTIFICATIONS\nAWS Certified Cloud Practitioner (Jan 2026) | Oracle SQL Specialist (May 2026) | Salesforce Agentforce Specialist (Dec 2025)\nMachine Learning Specialization (Oct 2023)",
+  "links": [
+    {
+      "href": "mailto:yash.vks.chauhan@gmail.com",
+      "label": "yash.vks.chauhan@gmail.com",
+      "left": 14.941,
+      "top": 5.873,
+      "width": 19.227,
+      "height": 1.283
+    },
+    {
+      "href": "tel:+918208952985",
+      "label": "+91 8208952985",
+      "left": 35.137,
+      "top": 5.873,
+      "width": 10.071,
+      "height": 1.283
+    },
+    {
+      "href": "https://www.linkedin.com/in/yashvschauhan/",
+      "label": "linkedin.com/in/yashvschauhan",
+      "left": 46.177,
+      "top": 5.873,
+      "width": 20.288,
+      "height": 1.283
+    },
+    {
+      "href": "https://github.com/yash-vks-chauhan",
+      "label": "github.com/yash-vks-chauhan",
+      "left": 67.434,
+      "top": 5.873,
+      "width": 19.254,
+      "height": 1.283
+    },
+    {
+      "href": "https://yash-vks-chauhan.github.io/portfolio/work",
+      "label": "Portfolio",
+      "left": 87.658,
+      "top": 5.873,
+      "width": 5.549,
+      "height": 1.283
+    },
+    {
+      "href": "https://play.google.com/store/apps/details?id=com.gridee.parking",
+      "label": "Google Play",
+      "left": 26.34,
+      "top": 17.109,
+      "width": 8.686,
+      "height": 1.49
+    },
+    {
+      "href": "https://apps.apple.com/us/app/grideeapp/id6757460398",
+      "label": "App Store",
+      "left": 36.355,
+      "top": 17.109,
+      "width": 7.215,
+      "height": 1.49
+    },
+    {
+      "href": "https://github.com/yash-vks-chauhan/Autoscaler",
+      "label": "Autoscaler on GitHub",
+      "left": 52.01,
+      "top": 48.731,
+      "width": 5.179,
+      "height": 1.49
+    },
+    {
+      "href": "https://github.com/yash-vks-chauhan/Pulse",
+      "label": "Pulse on GitHub",
+      "left": 34.345,
+      "top": 57.685,
+      "width": 5.179,
+      "height": 1.49
+    },
+    {
+      "href": "https://pulse-ai-crm.vercel.app/",
+      "label": "Pulse demo",
+      "left": 40.852,
+      "top": 57.685,
+      "width": 2.976,
+      "height": 1.49
+    },
+    {
+      "href": "https://github.com/yash-vks-chauhan/Glassbox",
+      "label": "Glassbox on GitHub",
+      "left": 52.507,
+      "top": 67.971,
+      "width": 5.179,
+      "height": 1.49
+    },
+    {
+      "href": "https://glassbox.15-252-203-137.sslip.io",
+      "label": "Glassbox demo",
+      "left": 59.014,
+      "top": 67.971,
+      "width": 2.976,
+      "height": 1.49
+    },
+    {
+      "href": "https://sciforum.net/event/IOCE2027",
+      "label": "IOCE 2027",
+      "left": 73.165,
+      "top": 88.428,
+      "width": 6.83,
+      "height": 1.375
+    },
+    {
+      "href": "https://www.credly.com/badges/620cc098-c1d6-4850-bf9b-06fd39fa1c9a/public_url",
+      "label": "AWS Certified Cloud Practitioner",
+      "left": 4.872,
+      "top": 93.815,
+      "width": 21.869,
+      "height": 1.375
+    },
+    {
+      "href": "https://catalog-education.oracle.com/ords/certview/sharebadge?id=4189F0AF0C6DCE40CEEAACA4C0B1E5960B7627143EF726E135A8A0CB88DC52AE",
+      "label": "Oracle SQL Specialist",
+      "left": 35.113,
+      "top": 93.815,
+      "width": 14.355,
+      "height": 1.375
+    },
+    {
+      "href": "https://www.salesforce.com/trailblazer/m1492qm8k7toorq2g4",
+      "label": "Salesforce Agentforce Specialist",
+      "left": 58.113,
+      "top": 93.815,
+      "width": 21.643,
+      "height": 1.375
+    },
+    {
+      "href": "https://www.coursera.org/account/accomplishments/specialization/Y474Y9CTJA2R",
+      "label": "Machine Learning Specialization",
+      "left": 4.872,
+      "top": 95.252,
+      "width": 21.87,
+      "height": 1.375
+    }
+  ]
+}

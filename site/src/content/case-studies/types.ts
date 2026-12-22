@@ -1,6 +1,6 @@
 // The case-study template (design/prototype GlassCase.html, phones GlassMobileCaseDark.html), as data.
 // Text fields are rich strings: **bold**, {{cite:source-id}} for a numbered source marker. Values in [brackets]
-// are placeholders to fill before launch; they render in the secondary label colour.
+// are editorial prompts kept out of the public pages.
 // Phone variants (`…Phone`) are the condensed wording drawn on the mobile artboard; without one, phones show the
 // desktop text.
 import type { SourceId } from '../types';

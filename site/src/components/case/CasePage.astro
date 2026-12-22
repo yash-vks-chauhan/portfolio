@@ -12,7 +12,7 @@ import { glyph } from '../ui/glyphs';
 import { images } from '../../lib/images';
 import { isPlaceholder } from '../../content/site';
 import { numberSources, footnotes } from '../../lib/citations';
-import { citesIn, plainText } from '../../lib/rich';
+import { citesIn, isWholePlaceholder, plainText } from '../../lib/rich';
 import { projectBySlug } from '../../content/projects';
 import type { CaseStudy, Section, ShortPage } from '../../content/case-studies/types';
 import { withBase } from '../../lib/url';
@@ -27,7 +27,13 @@ const project = projectBySlug[study.slug];
 const n = numberSources(study.sources);
 const notes = footnotes(n);
 type Placed = Section & { phone?: number | 'more' };
-const sections = study.sections as Placed[];
+// Keep editorial questions in the source until they have answers. Skip empty sections in the contents too.
+const sections: Placed[] = study.sections.filter((s) => {
+  if (s.kind === 'ai-note') return !isWholePlaceholder(s.text);
+  if (s.kind === 'prose') return s.paragraphs.some((p) => !isWholePlaceholder(p));
+  if (s.kind === 'list' || s.kind === 'next') return s.items.some((item) => !isWholePlaceholder(item.text));
+  return true;
+});
 
 // Every cite in the page must be in its source list (Rich throws otherwise); every listed source should be cited or
 // shown in the list, which it always is.
@@ -38,12 +44,12 @@ for (const id of citesIn(allText)) if (!(id in n)) throw new Error(`${study.slug
 const SKIP = new Set(['kind', 'id', 'icon', 'gradient', 'tone', 'dir', 'image', 'href', 'phone', 'status', 'size', 'align']);
 const collect = (value: unknown, key = ''): string[] => {
   if (SKIP.has(key) || key.endsWith('Phone')) return [];
-  if (typeof value === 'string') return [value];
+  if (typeof value === 'string') return isWholePlaceholder(value) ? [] : [value];
   if (Array.isArray(value)) return value.flatMap((v) => collect(v));
   if (value && typeof value === 'object') return Object.entries(value).flatMap(([k, v]) => collect(v, k));
   return [];
 };
-const words = plainText(collect({ summary: study.summary, sections: study.sections }).join(' ')).split(/\s+/).filter(Boolean).length;
+const words = plainText(collect({ summary: study.summary, sections }).join(' ')).split(/\s+/).filter(Boolean).length;
 const minutes = Math.max(1, Math.round(words / 230));
 
 const slides: SlideProp[] = isCase && study.preview
@@ -73,7 +79,7 @@ const phoneOrder = (s: Placed, i: number) => (typeof s.phone === 'number' ? s.ph
 
 const moreLine: Record<string, string> = {
   pulse: 'The LLM proposes a validated DSL. It never writes SQL or sees PII.',
-  gridee: 'Smart parking I co-founded, with 8,000+ downloads.',
+  gridee: 'Smart parking I co-founded, with 11,000+ downloads.',
 };
 const more = study.more.map((slug) => projectBySlug[slug]);
 const grideeIcon = await getImage({ src: images['gridee-icon'], width: 128, height: 128, format: 'webp' });
@@ -216,7 +222,7 @@ const grideeIcon = await getImage({ src: images['gridee-icon'], width: 128, heig
   <h2 id="info-h" class="case-h2-lg">Information</h2>
   <div class="case-info-grid">
     {
-      study.info.map((row) => {
+      study.info.filter((row) => !isPlaceholder(row.value)).map((row) => {
         const value = (
           <>
             <span class="max-md:hidden">{row.value}</span>
@@ -238,7 +244,7 @@ const grideeIcon = await getImage({ src: images['gridee-icon'], width: 128, heig
               <span class="max-md:hidden">{row.label}</span>
               <span class="md:hidden">{row.labelPhone ?? row.label}</span>
             </span>
-            <span class:list={['case-info-value', isPlaceholder(row.value) && 'text-label2']}>{value}</span>
+            <span class="case-info-value">{value}</span>
           </div>
         );
       })

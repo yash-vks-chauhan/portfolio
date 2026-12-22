@@ -74,8 +74,13 @@ test.describe('toolkit', () => {
     await hydrated(page, 'ToolkitGrid');
     const panel = page.locator('#used-in');
     await expect(section.getByRole('button', { name: 'Python' })).toHaveAttribute('aria-pressed', 'true');
-    await expect(panel.getByRole('link')).toHaveText(['GlassBox', 'Autoscaler', 'IIT Madras EMS', 'IEEE manuscript', 'CT denoising']);
+    await expect(panel.getByRole('link')).toHaveText(['GlassBox', 'ForgeAI', 'Autoscaler', 'IIT Madras EMS', 'IEEE manuscript', 'CT denoising']);
     await expect(panel.getByRole('link', { name: 'IEEE manuscript' })).toHaveAttribute('href', '/research#ieee-manuscript');
+
+    await section.getByRole('button', { name: 'FastAPI' }).click();
+    await expect(panel.getByRole('link', { name: 'ForgeAI' })).toHaveAttribute('href', '/work/forgeai');
+    await section.getByRole('button', { name: /^Postgres/i }).click();
+    await expect(panel.getByRole('link', { name: 'Kalakraft' })).toHaveAttribute('href', '/work/kalakraft');
 
     await section.getByRole('button', { name: 'Kotlin' }).click();
     await expect(section.getByRole('button', { name: 'Kotlin' })).toHaveAttribute('aria-pressed', 'true');
@@ -113,6 +118,7 @@ test.describe('contact', () => {
   test('the card links: email, résumé, GitHub and LinkedIn', async ({ page }, info) => {
     await page.goto('/#contact');
     const card = page.locator('.contact-card');
+    await expect(card.getByRole('link', { name: /LinkedIn/ })).toHaveAttribute('href', 'https://www.linkedin.com/in/yashvschauhan/');
     await expect(card.getByRole('link', { name: 'yash.vks.chauhan@gmail.com' })).toHaveAttribute('href', 'mailto:yash.vks.chauhan@gmail.com');
     if (info.project.name === 'desktop') {
       await expect(card.getByRole('link', { name: 'Email me' })).toHaveAttribute('href', 'mailto:yash.vks.chauhan@gmail.com');

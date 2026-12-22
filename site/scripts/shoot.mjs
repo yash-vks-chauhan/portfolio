@@ -25,6 +25,7 @@ export const PAGES = {
   gridee: '/work/gridee',
   'ems-research': '/work/ems-research',
   autoscaler: '/work/autoscaler',
+  forgeai: '/work/forgeai',
   kalakraft: '/work/kalakraft',
   'ct-denoising': '/work/ct-denoising',
   research: '/research',

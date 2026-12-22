@@ -37,8 +37,8 @@ test('the suggestions give cited answers, and the film question is refused', asy
   test.skip(info.project.name !== 'desktop', 'suggestion chips are desktop-only, as drawn');
   await ready(page);
   await page.getByRole('button', { name: 'What did you build at Gridee?' }).click();
-  await expect(lastTurn(page)).toContainText('8,000+ combined downloads', { timeout: 10_000 });
-  await expect(lastTurn(page).locator('.ask-source-chip')).toContainText('Play Console + App Store Connect');
+  await expect(lastTurn(page)).toContainText('11,000+ combined downloads', { timeout: 10_000 });
+  await expect(lastTurn(page).locator('.ask-source-chip')).toContainText('Résumé · Gridee');
   await expect(page.getByRole('button', { name: 'What did you build at Gridee?' })).toHaveAttribute('aria-pressed', 'true');
 
   await page.getByRole('button', { name: 'How does Pulse keep the LLM away from SQL?' }).click();

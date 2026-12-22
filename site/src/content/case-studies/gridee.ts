@@ -7,9 +7,9 @@ export const gridee: CaseStudy = {
   slug: 'gridee',
   title: 'Gridee · Yash Chauhan',
   description:
-    'Gridee is a smart-parking app I co-founded, on Android and iOS with 8,000+ combined downloads: live availability, reservations, wallet and Razorpay payments, and QR or number-plate check-in.',
+    'Gridee is a smart-parking app I co-founded, on Android and iOS with 11,000+ combined downloads: live availability, reservations, wallet and Razorpay payments, and QR or number-plate check-in.',
   name: 'Gridee',
-  lead: 'Smart parking I co-founded, with 8,000+ combined Android and iOS downloads.',
+  lead: 'Smart parking I co-founded, with 11,000+ combined Android and iOS downloads.',
   leadPhone: 'Smart parking, in stores',
   icon: { image: 'gridee-icon' },
   actions: [
@@ -18,7 +18,7 @@ export const gridee: CaseStudy = {
     { label: 'gridee.in', href: 'https://www.gridee.in/', kind: 'site', desktopOnly: true },
   ],
   stats: [
-    { label: 'Downloads', value: '8,000+', note: 'Android and iOS, combined', notePhone: 'Android + iOS' },
+    { label: 'Downloads', value: '11,000+', note: 'Android and iOS, combined', notePhone: 'Android + iOS' },
     { label: 'Stores', value: '2', note: 'Google Play, App Store', notePhone: 'Play, App Store' },
     { label: 'Since', value: '2026', note: 'co-founded in January', notePhone: 'co-founded' },
     { label: 'Check-in', value: 'QR + plate', note: 'CameraX, ML Kit OCR', notePhone: 'ML Kit OCR' },
@@ -47,8 +47,8 @@ export const gridee: CaseStudy = {
   summary: {
     icon: 'car',
     gradient: 'linear-gradient(145deg, #4CD964, #1F8F3A)',
-    text: 'As co-founder and founding engineer, I shipped Gridee on Android and iOS: live availability, reservations, wallet and Razorpay payments, and QR or number-plate check-in with CameraX and ML Kit OCR. It has 8,000+ combined downloads.{{cite:gridee-downloads}}',
-    textPhone: 'I co-founded Gridee and shipped it on Android and iOS. It has 8,000+ combined downloads.{{cite:gridee-downloads}}',
+    text: 'As co-founder and founding engineer, I shipped Gridee on Android and iOS: live availability, reservations, wallet and Razorpay payments, and QR or number-plate check-in with CameraX and ML Kit OCR. It has 11,000+ combined downloads.{{cite:gridee-downloads}}',
+    textPhone: 'I co-founded Gridee and shipped it on Android and iOS. It has 11,000+ combined downloads.{{cite:gridee-downloads}}',
   },
   sections: [
     {

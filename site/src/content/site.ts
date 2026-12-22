@@ -13,17 +13,17 @@ export const site = {
   headlineLines: ['I build AI systems', 'you can audit.'],
   lead: 'Final-year B.Tech CSE (AI/ML) at SRM, graduating 2027. Co-founder of Gridee. Previously a research intern at IIT Madras.',
   liveChip: 'Open to 2027 roles',
-  availability: 'Open to full-time AI/ML and software roles from [month] 2027.',
+  availability: 'Open to full-time AI/ML and software roles in 2027.',
   email: 'yash.vks.chauhan@gmail.com',
   links: {
     github: 'https://github.com/yash-vks-chauhan',
-    linkedin: 'https://www.linkedin.com/in/[handle]',
+    linkedin: 'https://www.linkedin.com/in/yashvschauhan/',
     resume: withBase('/resume.pdf'),
   },
   /** How the contact card prints the profile links. */
   display: {
     github: 'github.com/yash-vks-chauhan',
-    linkedin: 'linkedin.com/in/[handle]',
+    linkedin: 'linkedin.com/in/yashvschauhan',
   },
   footer: 'Every number on this site is sourced.',
   footerPage: 'Every number on this page is sourced.',

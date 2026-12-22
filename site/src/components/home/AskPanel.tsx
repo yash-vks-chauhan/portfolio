@@ -2,7 +2,7 @@
 // the thread drawn on the home page: a cited answer and a refusal to start with, then the visitor's own questions
 // (the last two turns stay on screen). A React Bits CallChip shows the source lookup before an answer streams in
 // word by word; under reduced motion answers appear at once. Phones show one turn and no suggestion chips, as drawn.
-import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowUp, Ban, Sparkles } from 'lucide-react';
 import CallChip from '../bits/CallChip';
 import { ask, type AskResult } from '../../lib/ask';
@@ -178,13 +178,13 @@ export default function AskPanel() {
   const [turns, setTurns] = useState<Turn[]>(() => [seed(0, suggestions[0]), seed(1, suggestions[3])]);
   const [asked, setAsked] = useState<string | null>(null);
   const [announce, setAnnounce] = useState('');
-  const [placeholder, setPlaceholder] = useState('Ask about GlassBox, Pulse, Gridee or the research');
+  const [placeholder, setPlaceholder] = useState('Ask about my projects, research or experience');
   const nextKey = useRef(2);
   const chips = useMemo(() => suggestions.slice(1), []);
 
   useEffect(() => {
     const mq = window.matchMedia('(max-width: 47.99rem)');
-    const update = () => setPlaceholder(mq.matches ? 'Ask about my work' : 'Ask about GlassBox, Pulse, Gridee or the research');
+    const update = () => setPlaceholder(mq.matches ? 'Ask about my work' : 'Ask about my projects, research or experience');
     update();
     mq.addEventListener('change', update);
     return () => mq.removeEventListener('change', update);
@@ -221,7 +221,7 @@ export default function AskPanel() {
       <form
         role="search"
         className="ai-ring ask-field"
-        onSubmit={(e: FormEvent) => {
+        onSubmit={(e) => {
           e.preventDefault();
           submit(draft);
         }}

@@ -36,6 +36,8 @@ test('paraphrases still match', () => {
   assert.equal(id('what tests does glassbox have'), 'glassbox-tests');
   assert.equal(id('how much does glassbox cost to host on aws'), 'glassbox-deploy');
   assert.equal(id('tell me about your startup'), 'gridee');
+  assert.equal(id('Tell me about ForgeAI'), 'forgeai');
+  assert.equal(id('What is Kalakraft?'), 'kalakraft');
   assert.equal(id('is the autoscaler done?'), 'autoscaler');
   assert.equal(id('Are you hiring-ready / open to a job?'), 'availability');
 });

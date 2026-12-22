@@ -37,10 +37,10 @@ test('the phone toolkit shows eight tools in a 1–8 order', () => {
 
 test('work-index filter counts match the design', () => {
   const count = (c: string) => projects.filter((p) => p.categories.includes(c as never)).length;
-  assert.equal(projects.length, 8);
+  assert.equal(projects.length, 9);
   assert.deepEqual(
     ['ai-systems', 'full-stack', 'research', 'mobile', 'experiments'].map(count),
-    [3, 3, 2, 1, 1]
+    [4, 4, 2, 1, 1]
   );
 });
 

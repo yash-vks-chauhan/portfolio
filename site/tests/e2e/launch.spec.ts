@@ -1,10 +1,9 @@
 // Milestone 9: the launch checklist (IMPLEMENTATION.md §7) as tests: real controls with names, images, focus traps,
 // the 404 page, structured data and the crawl files. axe runs in a11y.spec.ts and the JavaScript budget is
 // `npm run budget`; reduced motion and Save-Data are in hero.spec.ts and work.spec.ts.
-import fs from 'node:fs';
 import { test, expect, type Page } from '@playwright/test';
 
-const routes = ['/', '/work', '/work/glassbox', '/work/pulse', '/work/gridee', '/work/ems-research', '/work/autoscaler', '/work/kalakraft', '/work/ct-denoising', '/research', '/about', '/no-such-page'];
+const routes = ['/', '/work', '/work/glassbox', '/work/pulse', '/work/gridee', '/work/forgeai', '/work/kalakraft', '/work/ems-research', '/work/autoscaler', '/work/ct-denoising', '/research', '/about', '/no-such-page'];
 
 async function scrollThrough(page: Page) {
   await page.evaluate(async () => {
@@ -201,9 +200,9 @@ test.describe('search engines and assistants', () => {
   });
 
   test('the résumé link works', async ({ request }) => {
-    test.skip(!fs.existsSync('public/resume.pdf'), 'Blocked on Yash: add public/resume.pdf (a version without the phone number or the double-blind paper)');
     const res = await request.get('/resume.pdf');
     expect(res.status()).toBe(200);
     expect(res.headers()['content-type']).toContain('pdf');
+    expect((await res.body()).subarray(0, 5).toString()).toBe('%PDF-');
   });
 });

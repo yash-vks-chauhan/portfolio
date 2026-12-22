@@ -6,6 +6,7 @@ import themeInit from '../lib/theme-init.js?raw';
 import NavCapsule from '../components/shell/NavCapsule.astro';
 import PhoneHeader from '../components/shell/PhoneHeader.astro';
 import TabBar from '../components/shell/TabBar.astro';
+import ResumeViewer from '../components/shell/ResumeViewer.astro';
 import Shell from '../components/shell/Shell';
 import GradualBlur from '../components/bits/GradualBlur';
 import { site } from '../content/site';
@@ -84,6 +85,7 @@ const hidden = noindex || process.env.NOINDEX === '1';
     </main>
     <slot name="footer" />
     <TabBar current={section} isHome={isHome} />
+    <ResumeViewer />
     <Shell client:idle />
   </body>
 </html>

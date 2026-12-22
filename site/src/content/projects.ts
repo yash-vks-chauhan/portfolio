@@ -1,5 +1,4 @@
-// The eight projects, in the order the work index shows them ("sorted by how much they prove").
-// Categories give the work-index counts: AI systems 3 · Full-stack 3 · Research 2 · Mobile 1 · Experiments 1.
+// Project metadata in work-index order. Filters and project counts derive from this list.
 // `short` and `tagline` are the guarantee as the work index and the phone rows word it (from the artboards).
 // Image icons name a file in src/assets/images (see lib/images.ts).
 import type { Project } from './types';
@@ -53,9 +52,9 @@ export const projects: Project[] = [
   {
     slug: 'gridee',
     name: 'Gridee',
-    guarantee: 'Smart parking I co-founded, with 8,000+ combined Android and iOS downloads.',
-    short: 'Smart parking I co-founded: 8,000+ downloads.',
-    tagline: '8,000+ downloads',
+    guarantee: 'Smart parking I co-founded, with 11,000+ combined Android and iOS downloads.',
+    short: 'Smart parking I co-founded: 11,000+ downloads.',
+    tagline: '11,000+ downloads',
     summary: 'Live availability, advance and instant reservations, wallet and Razorpay payments, and QR or number-plate check-in.',
     status: 'in-stores',
     categories: ['mobile'],
@@ -71,6 +70,48 @@ export const projects: Project[] = [
     },
     featured: true,
     sources: ['gridee-downloads'],
+  },
+  {
+    slug: 'forgeai',
+    name: 'ForgeAI',
+    guarantee: 'Build an AI assistant from your documents and check each answer against its sources.',
+    short: 'A document assistant with citations and repeatable tests.',
+    tagline: 'Build and test document assistants',
+    summary: 'Turn a brief and a set of documents into a working assistant, then replay questions to check its answers.',
+    status: 'demo-may-sleep',
+    categories: ['ai-systems', 'full-stack'],
+    stack: ['Python', 'FastAPI', 'React', 'SQLite FTS5', 'Vite'],
+    year: '2026',
+    icon: { glyph: 'layers', gradient: 'linear-gradient(145deg, #778595, #333E52 54%, #161C28)' },
+    href: withBase('/work/forgeai'),
+    links: {
+      caseStudy: withBase('/work/forgeai'),
+      demo: 'https://forgeai-si16.onrender.com/',
+      code: 'https://github.com/yash-vks-chauhan/ForgeAI',
+    },
+    featured: true,
+    sources: ['forgeai-guide', 'forgeai-catalogue', 'forgeai-demo'],
+  },
+  {
+    slug: 'kalakraft',
+    name: 'Kalakraft',
+    guarantee: 'A handmade resin art store that checks stock at checkout, down to the last piece.',
+    short: 'A storefront and inventory dashboard for handmade resin art.',
+    tagline: 'Handmade resin art storefront',
+    summary: 'I built the catalogue, checkout and seller dashboard for a handmade resin art store.',
+    status: 'live',
+    categories: ['full-stack'],
+    stack: ['Next.js', 'TypeScript', 'Prisma', 'PostgreSQL', 'Firebase Auth'],
+    year: '2025',
+    icon: { glyph: 'palette', gradient: 'linear-gradient(145deg, #FFB340, #FF5E3A)' },
+    href: withBase('/work/kalakraft'),
+    links: {
+      caseStudy: withBase('/work/kalakraft'),
+      demo: 'https://kalakraftdev.vercel.app/products?category=clocks',
+      code: 'https://github.com/yash-vks-chauhan/Kalakraftdev',
+    },
+    featured: true,
+    sources: ['kalakraft-store', 'kalakraft-codebase', 'kalakraft-security'],
   },
   {
     slug: 'ems-research',
@@ -120,25 +161,6 @@ export const projects: Project[] = [
     href: withBase('/work/autoscaler'),
     links: { code: 'https://github.com/yash-vks-chauhan/Autoscaler' },
     sources: ['autoscaler-readme'],
-  },
-  {
-    slug: 'kalakraft',
-    name: 'Kalakraft',
-    guarantee: 'I audited my own shipped marketplace and fixed six critical security issues.',
-    short: 'I audited my own shipped marketplace and fixed six critical issues.',
-    tagline: 'Self-audit: six critical fixes',
-    summary: 'A Next.js storefront and admin with 59 API routes and 20 Prisma models.',
-    status: 'live',
-    categories: ['full-stack'],
-    stack: ['Next.js', 'Prisma', 'Firebase Auth'],
-    year: '2025',
-    icon: { glyph: 'palette', gradient: 'linear-gradient(145deg, #FFB340, #FF5E3A)' },
-    href: withBase('/work/kalakraft'),
-    links: {
-      demo: 'https://kalakraftdev.vercel.app',
-      code: 'https://github.com/yash-vks-chauhan/Kalakraftdev',
-    },
-    sources: ['kalakraft-security'],
   },
   {
     slug: 'ct-denoising',

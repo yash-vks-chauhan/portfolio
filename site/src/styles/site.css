@@ -1301,7 +1301,8 @@ html {
   }
 
   .card-pulse,
-  .card-gridee {
+  .card-gridee,
+  .card-preview {
     position: relative;
     flex: 1 1 420px;
     min-height: 700px;
@@ -1311,6 +1312,43 @@ html {
     overflow: hidden;
     display: flex;
     flex-direction: column;
+  }
+  .is-forgeai {
+    background: radial-gradient(110% 92% at 92% 0%, #576b91, transparent 65%), linear-gradient(155deg, #192337, #101725);
+    color: #fff;
+    --icon-drop: 0 8px 20px rgb(6 14 28 / 32%);
+  }
+  .is-kalakraft {
+    background: radial-gradient(100% 92% at 95% 0%, #ffdaaf, transparent 68%), linear-gradient(155deg, #fff2e5, #f5d0c0);
+    color: #40251e;
+    --icon-drop: 0 8px 20px rgb(204 82 25 / 22%);
+  }
+  :root[data-theme='dark'] .is-kalakraft {
+    background: radial-gradient(110% 100% at 98% 0%, #84432b, transparent 68%), linear-gradient(155deg, #341e1a, #261715);
+    color: #fff3ea;
+  }
+  :is(.is-forgeai, .is-kalakraft) :is(.card-kicker, .work-feature-kicker) {
+    opacity: 0.82;
+  }
+  :is(.is-forgeai, .is-kalakraft) :is(.card-sub, .work-feature-text) {
+    opacity: 0.9;
+  }
+  .card-preview {
+    min-height: 0;
+    padding-bottom: 0;
+  }
+  .card-preview .card-sub {
+    max-width: 27em;
+    margin-bottom: 36px;
+  }
+  .card-preview-shot {
+    margin: auto -16px -18px;
+    border-radius: 16px 16px 0 0;
+    overflow: hidden;
+  }
+  .card-preview-shot,
+  :is(.is-forgeai, .is-kalakraft) .work-feature-shot {
+    box-shadow: 0 16px 42px rgb(17 24 39 / 20%), 0 0 0 1px rgb(120 120 128 / 20%);
   }
   .card-pulse {
     background: var(--pulse-bg);
@@ -1766,10 +1804,21 @@ html {
       object-position: 30% top;
     }
     .card-pulse,
-    .card-gridee {
+    .card-gridee,
+    .card-preview {
       min-height: 0;
       padding: 24px;
       border-radius: 28px;
+    }
+    .card-preview {
+      padding-bottom: 0;
+    }
+    .card-preview .card-sub {
+      margin-bottom: 24px;
+    }
+    .card-preview-shot {
+      margin: auto -6px -8px;
+      border-radius: 12px 12px 0 0;
     }
     .card-gridee {
       height: 470px;
@@ -3392,7 +3441,8 @@ html {
   .code-pre {
     margin: 0;
     padding: 16px;
-    overflow-x: auto;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
     font-family: var(--font-mono-stack);
     font-size: 13px;
     line-height: 1.7;
@@ -4063,6 +4113,16 @@ html {
     height: 230px;
     border-radius: 16px 0 0 0;
     overflow: hidden;
+  }
+  :is(.is-forgeai, .is-kalakraft) .work-feature-shot {
+    position: static;
+    margin: auto -8px -32px;
+    height: auto;
+    aspect-ratio: 2 / 1;
+    border-radius: 16px 16px 0 0;
+  }
+  :is(.is-forgeai, .is-kalakraft) .work-feature-text {
+    margin-bottom: 24px;
   }
   .is-glassbox .work-feature-shot {
     box-shadow:

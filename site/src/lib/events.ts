@@ -2,6 +2,8 @@
 
 /** Open the source sheet for a source: `openSource({ id, n, trigger })`. */
 export const SOURCE_EVENT = 'glass:source';
+/** Open the site-wide résumé viewer. */
+export const RESUME_EVENT = 'glass:resume';
 /** Open the ⌘K command bar. */
 export const COMMAND_EVENT = 'glass:command';
 /** Copy something and confirm with a toast: `requestCopy({ kind: 'email' })`. */

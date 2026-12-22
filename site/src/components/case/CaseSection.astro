@@ -39,16 +39,16 @@ const ringCirc = (r: number) => 2 * Math.PI * r;
     s.kind === 'prose' && (
       <>
         <div class:list={[s.paragraphsPhone && 'max-md:hidden']}>
-          {s.paragraphs.map((p) => (
-            <p class:list={['case-p', isWholePlaceholder(p) && 'is-placeholder']}>
+          {s.paragraphs.filter((p) => !isWholePlaceholder(p)).map((p) => (
+            <p class="case-p">
               <Rich text={p} n={n} where={where} />
             </p>
           ))}
         </div>
         {s.paragraphsPhone && (
           <div class="md:hidden">
-            {s.paragraphsPhone.map((p) => (
-              <p class:list={['case-p', isWholePlaceholder(p) && 'is-placeholder']}>
+            {s.paragraphsPhone.filter((p) => !isWholePlaceholder(p)).map((p) => (
+              <p class="case-p">
                 <Rich text={p} n={n} where={where} />
               </p>
             ))}
@@ -112,10 +112,10 @@ const ringCirc = (r: number) => 2 * Math.PI * r;
                     ['Because', d.because],
                     ['Cost', d.cost],
                   ] as const
-                ).map(([label, text]) => (
+                ).filter(([, text]) => !isWholePlaceholder(text)).map(([label, text]) => (
                   <div class="decision-row">
                     <dt>{label}</dt>
-                    <dd class:list={[(label === 'Over' || isWholePlaceholder(text)) && 'text-label2']}>
+                    <dd class:list={[label === 'Over' && 'text-label2']}>
                       <Rich text={text} n={n} where={where} />
                     </dd>
                   </div>
@@ -138,10 +138,12 @@ const ringCirc = (r: number) => 2 * Math.PI * r;
                 <span class="decision-phone-label">Because</span>
                 <Rich text={d.becausePhone ?? d.because} n={n} where={where} />
               </div>
-              <div class="decision-phone-row">
-                <span class="decision-phone-label">Cost</span>
-                <Rich text={d.costPhone ?? d.cost} n={n} where={where} />
-              </div>
+              {!isWholePlaceholder(d.costPhone ?? d.cost) && (
+                <div class="decision-phone-row">
+                  <span class="decision-phone-label">Cost</span>
+                  <Rich text={d.costPhone ?? d.cost} n={n} where={where} />
+                </div>
+              )}
             </div>
           ))}
           {s.items.length > 1 && (
@@ -169,8 +171,8 @@ const ringCirc = (r: number) => 2 * Math.PI * r;
                         ['Because', d.becausePhone ?? d.because],
                         ['Cost', d.costPhone ?? d.cost],
                       ] as const
-                    ).map(([label, text]) => (
-                      <div class:list={['decision-phone-row', (label === 'Over' || isWholePlaceholder(text)) && 'text-label2']}>
+                    ).filter(([, text]) => !isWholePlaceholder(text)).map(([label, text]) => (
+                      <div class:list={['decision-phone-row', label === 'Over' && 'text-label2']}>
                         <span class="decision-phone-label">{label}</span>
                         <Rich text={text} n={n} where={where} />
                       </div>
@@ -381,7 +383,7 @@ const ringCirc = (r: number) => 2 * Math.PI * r;
           </p>
         )}
         <ul class="plain-list" role={s.numbered ? 'list' : undefined}>
-          {s.items.map((item, i) => (
+          {s.items.filter((item) => !isWholePlaceholder(item.text)).map((item, i) => (
             <li class:list={['plain-item', i > 0 && 'sep-top', item.placeholder && 'text-label2']}>
               {s.numbered ? (
                 <span class="plain-num" aria-hidden="true">
@@ -405,8 +407,8 @@ const ringCirc = (r: number) => 2 * Math.PI * r;
   {
     s.kind === 'next' && (
       <ul class="plain-list">
-        {s.items.map((item, i) => (
-          <li class:list={['plain-item items-start', i > 0 && 'sep-top', isWholePlaceholder(item.text) && 'text-label2']}>
+        {s.items.filter((item) => !isWholePlaceholder(item.text)).map((item, i) => (
+          <li class:list={['plain-item items-start', i > 0 && 'sep-top']}>
             <span class="next-chip">{item.status}</span>
             <span>
               <Rich text={item.text} n={n} where={where} />
@@ -423,7 +425,7 @@ const ringCirc = (r: number) => 2 * Math.PI * r;
         <span class="ai-note-icon" aria-hidden="true">
           <Sparkles size={18} strokeWidth={2} />
         </span>
-        <p class:list={[isWholePlaceholder(s.text) ? 'text-label2' : 'text-ink2']}>
+        <p class="text-ink2">
           <Rich text={s.text} n={n} where={where} />
         </p>
       </div>

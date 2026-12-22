@@ -1,5 +1,5 @@
 ---
-// More work: Autoscaler (In progress), Kalakraft (Live) and CT denoising (On hold) as an inset grouped list.
+// More work: Autoscaler (In progress) and CT denoising (On hold) as an inset grouped list.
 import { ChevronRight } from 'lucide-react';
 import MoreWorkSwipe from './MoreWorkSwipe';
 import { brandGlyph } from '../ui/Brand';
@@ -7,7 +7,7 @@ import { StatusChip } from '../ui/StatusChip';
 import { glyph } from '../ui/glyphs';
 import { projectBySlug } from '../../content/projects';
 
-const rows = ['autoscaler', 'kalakraft', 'ct-denoising'].map((s) => projectBySlug[s]);
+const rows = ['autoscaler', 'ct-denoising'].map((s) => projectBySlug[s]);
 // The home rows' wording as drawn: two guarantees shortened to fit one line.
 const line: Record<string, string> = {
   autoscaler: 'Guarded Kubernetes self-healing: dry-run, cooldowns, a circuit breaker and an approval gate.',

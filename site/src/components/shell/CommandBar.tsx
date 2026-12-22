@@ -1,5 +1,5 @@
 // The ⌘K command bar (cmdk in a Radix dialog): search projects and pages, and run actions
-// (copy email, download résumé, switch theme). The Shell island opens it (⌘K / Ctrl+K, any [data-command] button,
+// (copy email, view résumé, switch theme). The Shell island opens it (⌘K / Ctrl+K, any [data-command] button,
 // openCommandBar()) and loads this module on first use. Radix traps focus while it's open; Esc closes it and focus
 // returns to where it was.
 import { useEffect, useState, type ReactNode } from 'react';
@@ -7,7 +7,6 @@ import { Command } from 'cmdk';
 import {
   ArrowUpRight,
   Copy,
-  Download,
   FileText,
   House,
   LayoutGrid,
@@ -22,7 +21,7 @@ import { projects } from '../../content/projects';
 import { site } from '../../content/site';
 import { glyph } from '../ui/glyphs';
 import { Brand } from '../ui/Brand';
-import { requestCopy } from '../../lib/events';
+import { requestCopy, RESUME_EVENT } from '../../lib/events';
 import { currentTheme, setTheme } from '../../lib/theme';
 import { withBase } from '../../lib/url';
 
@@ -53,9 +52,6 @@ export function commandFilter(value: string, search: string, keywords?: string[]
   return score / query.length;
 }
 
-const projectHint = (slug: string, href: string) =>
-  href.includes('/research') ? 'Research' : ['glassbox', 'pulse', 'gridee', 'ems-research'].includes(slug) ? 'Case study' : 'Project';
-
 export default function CommandBar({ open, onOpenChange }: { open: boolean; onOpenChange: (open: boolean) => void }) {
   const [theme, setThemeState] = useState<'light' | 'dark'>('light');
   useEffect(() => {
@@ -74,7 +70,7 @@ export default function CommandBar({ open, onOpenChange }: { open: boolean; onOp
     return {
       id: `project-${p.slug}`,
       label: p.name,
-      hint: projectHint(p.slug, p.href),
+      hint: p.links.caseStudy ? 'Case study' : p.href.includes('/research') ? 'Research' : 'Project',
       keywords: [...p.stack, p.slug, p.summary],
       icon: <Icon size={16} strokeWidth={2} aria-hidden="true" />,
       run: go(p.href),
@@ -91,7 +87,7 @@ export default function CommandBar({ open, onOpenChange }: { open: boolean; onOp
 
   const actionEntries: Entry[] = [
     { id: 'copy-email', label: 'Copy email', keywords: ['contact', site.email], icon: <Copy size={16} strokeWidth={2} aria-hidden="true" />, run: () => requestCopy({ kind: 'email' }) },
-    { id: 'resume', label: 'Download résumé', keywords: ['resume', 'cv', 'pdf'], icon: <Download size={16} strokeWidth={2} aria-hidden="true" />, run: go(site.links.resume) },
+    { id: 'resume', label: 'View résumé', keywords: ['resume', 'cv', 'pdf', 'download'], icon: <FileText size={16} strokeWidth={2} aria-hidden="true" />, run: () => requestAnimationFrame(() => window.dispatchEvent(new Event(RESUME_EVENT))) },
     { id: 'email', label: 'Email me', keywords: ['contact', 'mail'], icon: <Mail size={16} strokeWidth={2} aria-hidden="true" />, run: go(`mailto:${site.email}`) },
     theme === 'dark'
       ? { id: 'theme', label: 'Switch to light appearance', keywords: ['theme', 'mode'], icon: <Sun size={16} strokeWidth={2} aria-hidden="true" />, run: () => setTheme('light') }

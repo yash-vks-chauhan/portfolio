@@ -59,7 +59,7 @@ export const answers: AskEntry[] = [
     question: 'What did you build at Gridee?',
     keywords: ['gridee', 'parking', 'build', 'built', 'ship', 'shipped', 'android', 'ios', 'app', 'founder', 'cofounder', 'downloads', 'startup'],
     answer: [
-      'As co-founder and founding engineer, I shipped Gridee on Android and iOS: live availability, reservations, wallet and Razorpay payments, and QR or number-plate check-in with CameraX and ML Kit OCR. It has 8,000+ combined downloads.',
+      'As co-founder and founding engineer, I shipped Gridee on Android and iOS: live availability, reservations, wallet and Razorpay payments, and QR or number-plate check-in with CameraX and ML Kit OCR. It has 11,000+ combined downloads.',
       { cite: 'gridee-downloads' },
     ],
   },
@@ -91,11 +91,24 @@ export const answers: AskEntry[] = [
     ],
   },
   {
-    id: 'kalakraft',
-    question: 'What happened with Kalakraft?',
-    keywords: ['kalakraft', 'marketplace', 'security', 'audit', 'vulnerability', 'idor', 'injection'],
+    id: 'forgeai',
+    question: 'How does ForgeAI check its answers?',
+    keywords: ['forgeai', 'forge', 'assistant', 'documents', 'builder', 'replay'],
     answer: [
-      'I audited my own shipped marketplace and fixed six critical issues, including credentials committed in vercel.json, an order IDOR, unauthenticated endpoints and a raw-SQL injection risk.',
+      'I built ForgeAI to turn a brief and a set of documents into an assistant you can test. You can inspect the passages behind an answer and replay the same questions after changing a document.',
+      { cite: 'forgeai-guide' },
+      ' In one test, two catalogues gave different prices. The assistant asked which revision to use before quoting a total.',
+      { cite: 'forgeai-catalogue' },
+    ],
+  },
+  {
+    id: 'kalakraft',
+    question: 'What did you build for Kalakraft?',
+    keywords: ['kalakraft', 'marketplace', 'resin', 'handmade', 'storefront', 'checkout', 'inventory', 'security', 'audit'],
+    answer: [
+      'I built the storefront and seller dashboard for a handmade resin art shop. Customers can save pieces to a wishlist, and checkout checks stock again before it accepts an order.',
+      { cite: 'kalakraft-codebase' },
+      ' I also audited the store and fixed six critical issues.',
       { cite: 'kalakraft-security' },
     ],
   },
@@ -113,7 +126,7 @@ export const answers: AskEntry[] = [
     question: 'Where do you study?',
     keywords: ['study', 'studying', 'college', 'university', 'degree', 'srm', 'cgpa', 'gpa', 'graduate', 'graduating', 'education'],
     answer: [
-      'I’m in the final year of a B.Tech in CSE (AI/ML) at SRM Institute of Science and Technology, graduating in 2027, with a CGPA of 8.5.',
+      'I’m in the final year of a B.Tech in CSE (AI/ML) at SRM Institute of Science and Technology, graduating in 2027, with a CGPA of 8.8.',
       { cite: 'srm-record' },
     ],
   },
@@ -121,6 +134,6 @@ export const answers: AskEntry[] = [
     id: 'availability',
     question: 'Are you open to roles?',
     keywords: ['open', 'available', 'availability', 'hire', 'hiring', 'job', 'jobs', 'role', 'roles', 'internship', 'contact', 'email', 'reach'],
-    answer: ['Yes: full-time AI/ML and software roles from [month] 2027. Email me at yash.vks.chauhan@gmail.com.'],
+    answer: ['Yes, I’m open to full-time AI/ML and software roles in 2027. Email me at yash.vks.chauhan@gmail.com.'],
   },
 ];

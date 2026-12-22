@@ -213,7 +213,7 @@ export const glassbox: CaseStudy = {
         caveat:
           '**A development set, not a held-out benchmark.** I wrote the questions while building the engine, so read 100% as “no failures found yet”, not “perfect”. Per-category results and the over-refusal rate come next.',
         caveatPhone: 'I wrote the questions while building the engine, so this is a development set, not a held-out benchmark.',
-        reproduce: { command: 'make eval', comment: '# [confirm the real command]', output: 'glassbox-eval-v4 · 183 questions · 183 correct · p95 1 ms' },
+        reproduce: { command: 'cd backend && PYTHONPATH=. ../.venv/bin/python -m scripts.run_model_eval --routes local:glassbox-evidence-engine --gate full --determinism-runs 2 --no-persist', output: 'glassbox-eval-v4 · 183 questions · 183 correct · p95 1 ms' },
       },
     },
     {

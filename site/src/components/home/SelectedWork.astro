@@ -1,6 +1,6 @@
 ---
 // "Selected work": GlassBox full width (tilted screenshot and the "Flagged for compliance" toast from the real
-// screenshot), Pulse and Gridee side by side, the Research card with its folder, then the More-work list.
+// screenshot), paired project cards, the Research card with its folder, then the More-work list.
 // Values from design/prototype GlassHome.html and GlassMobile.html. On phones the cards are links as a whole (as drawn),
 // the toast, chips and the Research card drop away, and the list rows swipe for Code and Demo.
 import { Picture } from 'astro:assets';
@@ -10,7 +10,9 @@ import ResearchFolder from '../bits/ResearchFolder';
 import MoreWork from './MoreWork.astro';
 import { Brand } from '../ui/Brand';
 import { images } from '../../lib/images';
-import { projectBySlug } from '../../content/projects';
+import { glyph } from '../ui/glyphs';
+import { projectPreviews } from '../../lib/projectPreviews';
+import { projectBySlug, projects } from '../../content/projects';
 import { withBase } from '../../lib/url';
 
 const glassbox = projectBySlug.glassbox;
@@ -25,7 +27,7 @@ const ems = projectBySlug['ems-research'];
       <p class="eyebrow">Selected work</p>
       <h2 class="title1">Built, shipped, measured.</h2>
     </div>
-    <a href={withBase('/work')} class="section-link max-md:hidden">All work (08)<ChevronRight size={18} strokeWidth={2} aria-hidden="true" /></a>
+    <a href={withBase('/work')} class="section-link max-md:hidden">All work ({String(projects.length).padStart(2, '0')})<ChevronRight size={18} strokeWidth={2} aria-hidden="true" /></a>
   </div>
 
   {/* ── GlassBox ── */}
@@ -115,7 +117,7 @@ const ems = projectBySlug['ems-research'];
         <span class="card-kicker text-white/74">Mobile · In stores</span>
       </span>
       <h3 class="card-title-lg"><a href={gridee.href} class="card-stretch">{gridee.name}</a></h3>
-      <p class="card-sub text-white/84">Smart parking I co-founded. 8,000+ downloads on Android and iOS.</p>
+      <p class="card-sub text-white/84">Smart parking I co-founded. 11,000+ downloads on Android and iOS.</p>
       <div class="mt-5 flex flex-wrap gap-2 max-md:hidden">
         <a href={gridee.links.playStore} class="pill store-pill" target="_blank" rel="noreferrer"><Brand name="SiGoogleplay" size={14} />Google Play</a>
         <a href={gridee.links.appStore} class="pill store-pill" target="_blank" rel="noreferrer"><Brand name="SiAppstore" size={14} />App Store</a>
@@ -134,6 +136,31 @@ const ems = projectBySlug['ems-research'];
         </div>
       </div>
     </article>
+  </div>
+
+  <div class="mt-5 flex flex-wrap gap-5 max-md:mt-3.5 max-md:gap-3.5">
+    {
+      projectPreviews.map(({ project, kicker, image, alt, tone }) => {
+        const Icon = 'glyph' in project.icon ? glyph(project.icon.glyph) : null;
+        return (
+          <article class:list={['card-preview lift', `card-${tone}`, `is-${tone}`]}>
+            <span class="card-kicker-row">
+              {Icon && 'gradient' in project.icon && (
+                <span class="card-icon" style={{ background: project.icon.gradient }}>
+                  <Icon size={26} strokeWidth={1.8} aria-hidden="true" />
+                </span>
+              )}
+              <span class="card-kicker">{kicker}</span>
+            </span>
+            <h3 class="card-title-lg"><a href={project.href} class="card-stretch">{project.name}</a></h3>
+            <p class="card-sub">{project.guarantee}</p>
+            <div class="card-preview-shot">
+              <Picture src={image} formats={['avif', 'webp']} widths={[480, 740, 1100, 1440]} sizes="(max-width: 907px) 92vw, 500px" alt={alt} class="block w-full" loading="lazy" />
+            </div>
+          </article>
+        );
+      })
+    }
   </div>
 
   {/* ── Research ── */}

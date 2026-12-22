@@ -2,7 +2,7 @@
 // Home hero: live chip, name line, blur-in headline, lead, résumé button and "See the work", over the animated
 // background (Iridescence in light, Soft Aurora in dark) and its veil. Values from design/prototype GlassHome.html and
 // GlassMobile.html: 184 px top padding and 300 px bottom on desktop (the widgets overlap it), 112 / 210 on phones.
-import { ChevronRight, Download } from 'lucide-react';
+import { ChevronRight, FileText } from 'lucide-react';
 import HeroBackground from './HeroBackground';
 import LiveChip from './LiveChip';
 import HeroHeadline from './HeroHeadline.astro';
@@ -31,7 +31,7 @@ const css = `
     <p class="hero-lead">{site.lead}</p>
     <div class="hero-actions">
       <a href={site.links.resume} class="pill hero-cta">
-        <Download size={18} strokeWidth={2} aria-hidden="true" />Download résumé
+        <FileText size={18} strokeWidth={2} aria-hidden="true" />View résumé
       </a>
       <a href="#work" class="hero-link">See the work<ChevronRight size={18} strokeWidth={2} aria-hidden="true" /></a>
     </div>

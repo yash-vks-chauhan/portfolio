@@ -45,5 +45,5 @@ export function plainText(input: string): string {
   return input.replace(/\{\{cite:[a-z0-9-]+\}\}/g, '').replace(/\*\*(.+?)\*\*/g, '$1').replace(/\s+/g, ' ').trim();
 }
 
-/** True when the whole value is a [placeholder] (shown muted, as in the design). */
+/** True when the whole value is a [placeholder]. */
 export const isWholePlaceholder = (value: string): boolean => /^\[[^\]]+\]$/.test(value.trim());

@@ -2,7 +2,7 @@
 // About, Contact and the round Ask button) is on every page, marking where you are.
 import { test, expect } from '@playwright/test';
 
-const PAGES = ['/', '/work', '/work/glassbox', '/work/pulse', '/work/gridee', '/work/ems-research', '/work/autoscaler', '/work/kalakraft', '/work/ct-denoising'];
+const PAGES = ['/', '/work', '/work/glassbox', '/work/pulse', '/work/gridee', '/work/forgeai', '/work/kalakraft', '/work/ems-research', '/work/autoscaler', '/work/ct-denoising'];
 
 test.describe('phones', () => {
   test.skip(({ viewport }) => (viewport?.width ?? 0) > 500, 'phone layout only');

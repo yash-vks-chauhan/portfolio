@@ -11,6 +11,13 @@ import grideeIcon from '../assets/images/gridee-icon.png';
 import heroIridescence from '../assets/images/hero-iridescence.jpg';
 import heroAurora from '../assets/images/hero-aurora.jpg';
 import pulseInsights from '../assets/images/pulse-insights.jpg';
+import forgeaiChat from '../assets/images/forgeai-chat.jpg';
+import forgeaiSources from '../assets/images/forgeai-sources.jpg';
+import forgeaiChecks from '../assets/images/forgeai-checks.jpg';
+import forgeaiBuilder from '../assets/images/forgeai-builder.jpg';
+import kalakraftStore from '../assets/images/kalakraft-store.jpg';
+import kalakraftCatalogue from '../assets/images/kalakraft-catalogue.jpg';
+import kalakraftProduct from '../assets/images/kalakraft-product.jpg';
 
 export const images = {
   'glassbox-ask': glassboxAsk,
@@ -23,6 +30,13 @@ export const images = {
   'hero-iridescence': heroIridescence,
   'hero-aurora': heroAurora,
   'pulse-insights': pulseInsights,
+  'forgeai-chat': forgeaiChat,
+  'forgeai-sources': forgeaiSources,
+  'forgeai-checks': forgeaiChecks,
+  'forgeai-builder': forgeaiBuilder,
+  'kalakraft-store': kalakraftStore,
+  'kalakraft-catalogue': kalakraftCatalogue,
+  'kalakraft-product': kalakraftProduct,
 } satisfies Record<string, ImageMetadata>;
 
 export type ImageKey = keyof typeof images;

@@ -2,7 +2,7 @@
 // Contact: the iOS Contacts-style card (avatar, Email me, Résumé, copyable rows) and the magnifying Dock, as drawn.
 // Phones get the card's four tiles and the email row instead, and no Dock. A "Copy" control copies the address and
 // shows the "Email copied" toast; the Shell island handles [data-copy-email], so it needs no island of its own.
-import { ArrowUpRight, Copy, Download, FileText, Mail } from 'lucide-react';
+import { ArrowUpRight, Copy, FileText, Mail } from 'lucide-react';
 import ContactDock from './ContactDock';
 import { Brand, brandGlyph } from '../ui/Brand';
 import { site } from '../../content/site';
@@ -32,7 +32,7 @@ const profiles = [
       <span class="contact-role">{site.role} · {site.location}</span>
       <div class="contact-actions max-md:hidden">
         <a class="pill contact-primary" href={mailto}><Mail size={17} strokeWidth={2} aria-hidden="true" />Email me</a>
-        <a class="pill contact-secondary" href={site.links.resume}><Download size={17} strokeWidth={2} aria-hidden="true" />Résumé (PDF)</a>
+        <a class="pill contact-secondary" href={site.links.resume}><FileText size={17} strokeWidth={2} aria-hidden="true" />Résumé (PDF)</a>
       </div>
       <div class="contact-tiles md:hidden">
         {

@@ -77,7 +77,7 @@ const compact = phoneLabelLength > 14;
               );
               // A link whose target is still a [placeholder] renders as a disabled control, labelled so.
               return pending ? (
-                <span class:list={[...cls, 'is-pending']} aria-disabled="true" title={`${a.label}: ${a.href}`}>
+                <span class:list={[...cls, 'is-pending']} aria-disabled="true" title="Coming soon">
                   {body}
                 </span>
               ) : (

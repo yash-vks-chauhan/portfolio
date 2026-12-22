@@ -1,4 +1,4 @@
-// The short project pages: Autoscaler, Kalakraft and CT denoising, on the case-study template without the stat strip,
+// The short project pages: Autoscaler and CT denoising, on the case-study template without the stat strip,
 // preview or "On this page". Facts: the README's deep-dives and claims audit, and design/starter/content.
 import type { ShortPage } from './types';
 
@@ -64,80 +64,6 @@ export const autoscaler: ShortPage = {
   ],
   sources: ['autoscaler-readme', 'autoscaler-architecture'],
   more: ['glassbox', 'kalakraft'],
-};
-
-export const kalakraft: ShortPage = {
-  slug: 'kalakraft',
-  title: 'Kalakraft · Yash Chauhan',
-  description:
-    'Kalakraft is a Next.js 15 art marketplace (59 API routes, 20 Prisma models). I audited its production code and fixed six critical security issues, from committed credentials to an order IDOR.',
-  name: 'Kalakraft',
-  lead: 'I audited my own shipped marketplace and fixed six critical security issues.',
-  leadPhone: 'A security self-audit',
-  icon: { glyph: 'palette', gradient: 'radial-gradient(120% 120% at 20% 0%, #FFD58F 0%, rgba(255,213,143,0) 55%), linear-gradient(150deg, #FFB340 0%, #FF5E3A 60%, #B5341C 100%)' },
-  actions: [
-    { label: 'Open demo', labelPhone: 'Open', href: 'https://kalakraftdev.vercel.app', kind: 'demo', primary: true },
-    { label: 'Code', href: 'https://github.com/yash-vks-chauhan/Kalakraftdev', kind: 'code' },
-  ],
-  summary: {
-    icon: 'shield-check',
-    gradient: 'linear-gradient(145deg, #4CD964, #1F8F3A)',
-    text: 'A Next.js 15 storefront and admin with 59 API routes and 20 Prisma models. Then I audited its production code and fixed six critical findings.{{cite:kalakraft-security}}',
-    textPhone: 'I audited my own shipped marketplace and fixed six critical findings.{{cite:kalakraft-security}}',
-  },
-  sections: [
-    {
-      kind: 'list',
-      id: 'findings',
-      title: 'What the audit found',
-      tone: 'warn',
-      intro: 'A self-audit of the production code, written up in SECURITY_FINDINGS.md. Every finding was fixed.{{cite:kalakraft-security}}',
-      items: [
-        { text: 'Database credentials committed in vercel.json.' },
-        { text: 'An order IDOR: one customer could reach another’s order.' },
-        { text: 'Support-ticket and coupon endpoints with no authentication.' },
-        { text: 'Personal data leaking over public real-time channels.' },
-        { text: 'Unrestricted file uploads.' },
-        { text: 'A raw-SQL injection risk.' },
-      ],
-    },
-    {
-      kind: 'list',
-      id: 'hardening',
-      title: 'What it added',
-      tone: 'ok',
-      items: [{ text: 'Rate limits.' }, { text: 'Hashed one-time passwords.' }, { text: 'Rotating refresh tokens.' }, { text: 'Admin roles checked against the database.' }],
-    },
-    {
-      kind: 'prose',
-      id: 'what',
-      title: 'What it is',
-      paragraphs: [
-        'A Next.js 15 storefront and admin: about 73,000 lines of TypeScript, 59 API route handlers and 20 Prisma models.{{cite:kalakraft-codebase}}',
-        'Search with Fuse.js; cart, checkout and coupons; order tracking, reviews and support tickets with attachments; admin analytics and low-stock email alerts through Brevo; real-time updates over Pusher; Firebase Auth with JWT.',
-      ],
-    },
-    {
-      kind: 'list',
-      id: 'limits',
-      title: 'Limits',
-      tone: 'warn',
-      items: [
-        { text: 'There are no tests or CI yet; a Playwright smoke test is next.' },
-        { text: '[Who else built it, and whether it takes real orders]', placeholder: true },
-      ],
-    },
-  ],
-  info: [
-    { label: 'Status', value: 'Live', phone: true },
-    { label: 'Stack', value: 'Next.js 15 · Prisma · Firebase Auth', phone: true },
-    { label: 'Size', value: '~73k lines · 59 API routes · 20 Prisma models', valuePhone: '59 API routes · 20 models', phone: true },
-    { label: 'Commits', value: '1,195', phone: true },
-    { label: 'Demo', value: 'kalakraftdev.vercel.app', href: 'https://kalakraftdev.vercel.app', phone: true },
-    { label: 'Repository', value: 'github.com/yash-vks-chauhan/Kalakraftdev', href: 'https://github.com/yash-vks-chauhan/Kalakraftdev' },
-  ],
-  sources: ['kalakraft-security', 'kalakraft-codebase'],
-  more: ['pulse', 'ct-denoising'],
 };
 
 export const ctDenoising: ShortPage = {

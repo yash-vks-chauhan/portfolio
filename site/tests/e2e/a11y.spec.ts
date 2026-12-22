@@ -3,7 +3,7 @@
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
 
-const PAGES = ['/', '/work', '/work/glassbox', '/work/pulse', '/work/autoscaler', '/research', '/about', '/no-such-page'];
+const PAGES = ['/', '/work', '/work/glassbox', '/work/pulse', '/work/forgeai', '/work/kalakraft', '/work/autoscaler', '/research', '/about', '/no-such-page'];
 
 for (const path of PAGES) {
   for (const theme of ['light', 'dark'] as const) {
